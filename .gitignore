@@ -16,3 +16,5 @@ portal/downloads/*.apk
 portal/downloads/*.deb
 portal/downloads/*.dmg
 portal/downloads/SHA256SUMS.txt
+build-cache/
+dist/
