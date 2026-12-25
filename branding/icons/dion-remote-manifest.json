@@ -7,8 +7,8 @@
   "assets": [
     {
       "file": "apple-touch-icon.png",
-      "bytes": 2048,
-      "sha256": "9dae4188a10fc2fa19716e2da83c284d553e4d720b6d2eaed63344bfc14e8ad5"
+      "bytes": 23828,
+      "sha256": "5ed093b4989d7ed2f520b7be87bd793b27a85f9debc9f8e7475152909c311ff2"
     },
     {
       "file": "dion-remote-header.svg",
@@ -17,13 +17,13 @@
     },
     {
       "file": "dion-remote-icon.svg",
-      "bytes": 803,
-      "sha256": "043246b5082b76627fe74c204a652317ce09984db31def83065abcd37cb52172"
+      "bytes": 1434,
+      "sha256": "11cb094db988852a25430eef53f934f7d5817e5e17b51c8b8e97551f7d258db7"
     },
     {
       "file": "dion-remote-square.svg",
-      "bytes": 799,
-      "sha256": "6491b71ed5a0f56abbe25f371dbed30b6c240d17f613382060a1135e373afd60"
+      "bytes": 1434,
+      "sha256": "11cb094db988852a25430eef53f934f7d5817e5e17b51c8b8e97551f7d258db7"
     },
     {
       "file": "dion-remote-tray.svg",
@@ -32,63 +32,68 @@
     },
     {
       "file": "dion-remote.ico",
-      "bytes": 14189,
-      "sha256": "508f6e3ef34a171b9013c25a40bd256c5efc206c5d1db97735e9c4e3c763d33a"
+      "bytes": 212418,
+      "sha256": "560d14a2fe3313e771d0fa6c752f0c4d5e16dc32c6b7d39da28be6106546a476"
+    },
+    {
+      "file": "favicon-light.png",
+      "bytes": 2841,
+      "sha256": "171f632ac5131af7a08f0da8816f4df07d93d151126e0336ee9bac423e4da0d3"
     },
     {
       "file": "icon-128.png",
-      "bytes": 3130,
-      "sha256": "8f48c6de1895a21ceaf802d3a08a420f86a9313fc15680988bd94f05a5315f53"
+      "bytes": 12740,
+      "sha256": "792a5fd8726dd1bfe6f11ba03b8233ffdc734f738d1791e9eefd796cdb417e46"
     },
     {
       "file": "icon-16.png",
-      "bytes": 355,
-      "sha256": "7a44440a51c37007bd7516cd776afcdbd1a4277e9744c2460eb832750ce2a09d"
+      "bytes": 788,
+      "sha256": "e14251782b83014978ec6707676b9ca29c2bbe6005fb10826e9e68ea87a07820"
     },
     {
       "file": "icon-192.png",
-      "bytes": 4990,
-      "sha256": "0a8d759cadaabbe6e6a51d3c635f588ee0b36e7201c996f80bf1c821f3ce6927"
+      "bytes": 23828,
+      "sha256": "5ed093b4989d7ed2f520b7be87bd793b27a85f9debc9f8e7475152909c311ff2"
     },
     {
       "file": "icon-24.png",
-      "bytes": 551,
-      "sha256": "1605a07f00d98b5f5fcba47cc5a471f3b270e4d764e9661629a3c70bfd7ff65b"
+      "bytes": 1357,
+      "sha256": "3a3835e3e08d968e58185f5abb10d08d79a0103b58123127fbaa935101a84d61"
     },
     {
       "file": "icon-256.png",
-      "bytes": 6636,
-      "sha256": "bf64cc66b070b6d649819aa1353154d7f937521bbd79914ca69c249a14d32355"
+      "bytes": 37068,
+      "sha256": "521dababbda114ef8a66edcad9b8b68dc43f1afc110121e11b8643f0651856b0"
     },
     {
       "file": "icon-32.png",
-      "bytes": 724,
-      "sha256": "566ef62e4095944f334cf35f15758da025a7d8c7b929a2ec69695d6ee8888c8d"
+      "bytes": 2021,
+      "sha256": "50a7db21223907d742e6e04f48c579c3ec1318836ff625cd5fed4ed01a46cccb"
     },
     {
       "file": "icon-48.png",
-      "bytes": 1199,
-      "sha256": "aa7c6f78a892a437bee604ddf98a6045e238a44bc733849955e0779fcb222bef"
+      "bytes": 3335,
+      "sha256": "eb35f2a77d47bc288b7dffe0aa05981f173e45d15b54d18f0a3aa2667c018593"
     },
     {
       "file": "icon-512.png",
-      "bytes": 14588,
-      "sha256": "c83a01b6a00b8be51e928b6ec2e269c019bdbc7c17eed9b42835f4b92c4df3c0"
+      "bytes": 202891,
+      "sha256": "6f452db4dbb1c53e08fd92b46af2e99afc43137e96bc10a3440f1614a95bf775"
     },
     {
       "file": "icon-64.png",
-      "bytes": 1476,
-      "sha256": "f598f3144c220f8da99fceae9557e162d18d1017aedc04fb6208afbbf4b675ef"
+      "bytes": 4570,
+      "sha256": "a64fb3718b207d2031540520e54414db33864378ddb5a6b3041d832c1619bd2e"
     },
     {
       "file": "pwa-192x192.png",
-      "bytes": 2192,
-      "sha256": "3c5a31e67ef8de6d5e4ccd4691003c615c174a708ca223f04a5a8ee76c91306a"
+      "bytes": 23828,
+      "sha256": "5ed093b4989d7ed2f520b7be87bd793b27a85f9debc9f8e7475152909c311ff2"
     },
     {
       "file": "pwa-512x512.png",
-      "bytes": 6601,
-      "sha256": "2efd2ff16f0337ea3520e480788e9ba4ab2fbd8b35c1e08c268ebdfa65e81157"
+      "bytes": 202891,
+      "sha256": "6f452db4dbb1c53e08fd92b46af2e99afc43137e96bc10a3440f1614a95bf775"
     },
     {
       "file": "tray-16.png",
