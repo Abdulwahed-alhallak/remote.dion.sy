@@ -264,11 +264,12 @@ def patch_android(source_dir: Path, cfg: dict) -> list[str]:
         raise FileNotFoundError(f"Missing required file: {gradle}")
     gtext = gradle.read_text(encoding="utf-8")
     gorig = gtext
+    # Keep namespace matching Kotlin/JNI package com.carriez.flutter_hbb while branding applicationId
     gtext, _ = replace_exact_or_already_done(
         gtext,
         r'namespace\s+"[^"]+"',
-        f'namespace "{app_id}"',
-        f'namespace "{app_id}"',
+        'namespace "com.carriez.flutter_hbb"',
+        'namespace "com.carriez.flutter_hbb"',
         "android.namespace",
     )
     gtext, _ = replace_exact_or_already_done(
@@ -287,6 +288,7 @@ def patch_android(source_dir: Path, cfg: dict) -> list[str]:
         raise FileNotFoundError(f"Missing required file: {manifest}")
     mtext = manifest.read_text(encoding="utf-8")
     morig = mtext
+    mtext = re.sub(r'\s+package="com\.carriez\.flutter_hbb"', "", mtext)
     mtext, _ = replace_exact_or_already_done(
         mtext,
         r'android:label="(?:RustDesk|' + re.escape(app_name) + r')"',
