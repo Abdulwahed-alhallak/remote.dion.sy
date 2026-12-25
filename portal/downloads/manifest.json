@@ -7,16 +7,23 @@
     {
       "id": "windows-x64-exe",
       "version": "1.0.0",
-      "size": "25.3 MB",
-      "sha256": "0c4581e4f98743ebe9216fca6c8c30c27c0d2a91014807ad4879507b39c85c3a",
+      "size": "33.2 MB",
+      "sha256": "e5d1ac8bc9b71735817c866609b93da71975b7d1887b097d367a80d9b18aa03d",
       "url": "/downloads/DionRemote-1.0.0-Setup.exe"
     },
     {
-      "id": "windows-x64-msi",
+      "id": "windows-x64-portable",
       "version": "1.0.0",
-      "size": "25.6 MB",
-      "sha256": "ce62a2b8a9071c295eb7a8661854005caeca502a27d99fee377ebc5e775efa8b",
-      "url": "/downloads/DionRemote-1.0.0-x64.msi"
+      "size": "32.7 MB",
+      "sha256": "a687c6bd31d8265ff1ad284240f9343d66669dbd420f006b87a34278281a357a",
+      "url": "/downloads/DionRemote-1.0.0-Portable.zip"
+    },
+    {
+      "id": "linux-amd64-deb",
+      "version": "1.0.0",
+      "size": "20.2 MB",
+      "sha256": "8362da2a2c8d7a36cc4b8e5715d61cf750681e14b8356c39d05d366f6793434a",
+      "url": "/downloads/DionRemote-1.0.0-linux-amd64.tar.gz"
     },
     {
       "id": "android-apk",

@@ -66,6 +66,10 @@ def patch_hbb_common_config(
 
     org = cfg["org"]
     app_name = cfg["appName"]
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", app_name):
+        raise ValueError(
+            f"appName {app_name!r} must match RustDesk 1.5.5 rule ^[A-Za-z0-9][A-Za-z0-9_-]*$ (no spaces)."
+        )
 
     text, _ = replace_exact_or_already_done(
         text,
@@ -155,10 +159,44 @@ def patch_flutter_theme(source_dir: Path, cfg: dict) -> list[str]:
         f"primary: Color({t['darkAction']}),\n      secondary: Color({t['darkAction']}),\n      background: Color({t['darkSurface']}),",
     )
     text = text.replace("cardColor: Color(0xFF24252B),", f"cardColor: Color({t['darkSurface']}),")
+    text = text.replace(
+        "scaffoldBackgroundColor: Color(0xFF18191E),\n    dialogBackgroundColor: Color(0xFF18191E),",
+        f"scaffoldBackgroundColor: Color({t['darkCanvas']}),\n    dialogBackgroundColor: Color({t['darkSurface']}),",
+    )
+    text = text.replace(
+        "side: BorderSide(\n          width: 1,\n          color: Color(0xFF24252B),",
+        "side: BorderSide(\n          width: 1,\n          color: Color(0xFF393939),",
+    )
+    text = text.replace("fillColor: Color(0xFF24252B),", "fillColor: Color(0xFF1F1F1F),")
+    text = text.replace(
+        "elevatedButtonTheme: ElevatedButtonThemeData(\n      style: ElevatedButton.styleFrom(\n        backgroundColor: MyTheme.accent,\n        foregroundColor: Colors.white,",
+        f"elevatedButtonTheme: ElevatedButtonThemeData(\n      style: ElevatedButton.styleFrom(\n        backgroundColor: Color({t['darkAction']}),\n        foregroundColor: Color({t['darkTextOnAction']}),",
+    )
+    text = text.replace(
+        "labelLarge: TextStyle(\n        fontSize: 16.0,\n        fontWeight: FontWeight.bold,\n        color: accent80,",
+        "labelLarge: TextStyle(\n        fontSize: 16.0,\n        fontWeight: FontWeight.bold,\n        color: Color(0xFFF5F5F5),",
+    )
+    text = text.replace(
+        "outlinedButtonTheme: OutlinedButtonThemeData(\n      style: OutlinedButton.styleFrom(\n        backgroundColor: Color(0xFF24252B),",
+        "outlinedButtonTheme: OutlinedButtonThemeData(\n      style: OutlinedButton.styleFrom(\n        backgroundColor: Color(0xFF1F1F1F),",
+    )
 
     if text != original:
         target.write_text(text, encoding="utf-8")
         changed.append(str(target.relative_to(source_dir)))
+
+    # Ensure mobile Remote ID field follows active theme primary contrast
+    mob_conn = source_dir / "flutter" / "lib" / "mobile" / "pages" / "connection_page.dart"
+    if mob_conn.exists():
+        mc = mob_conn.read_text(encoding="utf-8")
+        mc_orig = mc
+        mc = mc.replace(
+            "style: const TextStyle(\n                          fontFamily: 'WorkSans',\n                          fontWeight: FontWeight.bold,\n                          fontSize: 30,\n                          color: MyTheme.idColor,",
+            "style: TextStyle(\n                          fontFamily: 'WorkSans',\n                          fontWeight: FontWeight.bold,\n                          fontSize: 30,\n                          color: Theme.of(context).colorScheme.primary,",
+        )
+        if mc != mc_orig:
+            mob_conn.write_text(mc, encoding="utf-8")
+            changed.append(str(mob_conn.relative_to(source_dir)))
 
     if FLUTTER_DION_LIB.exists():
         dst = source_dir / "flutter" / "lib" / "dion_design_system.dart"
@@ -175,7 +213,7 @@ def patch_windows_runner(source_dir: Path, cfg: dict) -> list[str]:
     text = target.read_text(encoding="utf-8")
     original = text
 
-    app_name = cfg["appName"]
+    app_name = cfg.get("appNameDisplay", cfg["appName"])
     company = cfg["company"]
     slug = cfg["slug"]
     notice = f"{app_name} (based on RustDesk, AGPL-3.0)"
@@ -219,7 +257,7 @@ def patch_windows_runner(source_dir: Path, cfg: dict) -> list[str]:
 def patch_android(source_dir: Path, cfg: dict) -> list[str]:
     changed: list[str] = []
     app_id = cfg["applicationId"]
-    app_name = cfg["appName"]
+    app_name = cfg.get("appNameDisplay", cfg["appName"])
 
     gradle = source_dir / "flutter" / "android" / "app" / "build.gradle"
     if not gradle.exists():
@@ -260,6 +298,66 @@ def patch_android(source_dir: Path, cfg: dict) -> list[str]:
     if mtext != morig:
         manifest.write_text(mtext, encoding="utf-8")
         changed.append(str(manifest.relative_to(source_dir)))
+    return changed
+
+
+def patch_english_and_ui_links(source_dir: Path, cfg: dict) -> list[str]:
+    changed: list[str] = []
+    app_name = cfg.get("appNameDisplay", cfg["appName"])
+    website = cfg["websiteUrl"].rstrip("/")
+
+    # Patch English display values only (never mutate lookup keys)
+    en_rs = source_dir / "src" / "lang" / "en.rs"
+    if en_rs.exists():
+        text = en_rs.read_text(encoding="utf-8")
+        original = text
+        entry_re = re.compile(r'(\(\s*"(?:[^"\\]|\\.)*"\s*,\s*")((?:[^"\\]|\\.)*)("\s*\))')
+
+        def sub_en_val(match: re.Match[str]) -> str:
+            val = match.group(2)
+            val = val.replace("the RustDesk network", f"the {app_name} server")
+            val = val.replace("RustDesk Pro", app_name)
+            val = val.replace("RustDesk", app_name)
+            return f"{match.group(1)}{val}{match.group(3)}"
+
+        text = entry_re.sub(sub_en_val, text)
+        if text != original:
+            en_rs.write_text(text, encoding="utf-8")
+            changed.append(str(en_rs.relative_to(source_dir)))
+
+    # Patch hardcoded title in desktop tab bar
+    tabbar = source_dir / "flutter" / "lib" / "desktop" / "widgets" / "tabbar_widget.dart"
+    if tabbar.exists():
+        ttext = tabbar.read_text(encoding="utf-8")
+        torig = ttext
+        ttext = ttext.replace('const Text(\n                              "RustDesk",', f'const Text(\n                              "{app_name}",')
+        ttext = ttext.replace('child: const Text(\n                              "RustDesk",', f'child: const Text(\n                              "{app_name}",')
+        if ttext != torig:
+            tabbar.write_text(ttext, encoding="utf-8")
+            changed.append(str(tabbar.relative_to(source_dir)))
+
+    # Replace hardcoded rustdesk.com UI links with Dion Remote portal
+    link_targets = [
+        "flutter/lib/common.dart",
+        "flutter/lib/desktop/pages/connection_page.dart",
+        "flutter/lib/desktop/pages/desktop_home_page.dart",
+        "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "flutter/lib/desktop/pages/install_page.dart",
+        "flutter/lib/mobile/pages/connection_page.dart",
+        "flutter/lib/mobile/pages/settings_page.dart",
+    ]
+    for rel in link_targets:
+        fp = source_dir / rel
+        if not fp.exists():
+            continue
+        ftext = fp.read_text(encoding="utf-8")
+        forig = ftext
+        ftext = re.sub(r"https://rustdesk\.com(?:/[^\s'\")]*)?", website, ftext)
+        ftext = ftext.replace("'rustdesk.com'", f"'{cfg['domain']}'")
+        if ftext != forig:
+            fp.write_text(ftext, encoding="utf-8")
+            changed.append(rel)
+
     return changed
 
 
@@ -360,6 +458,7 @@ def apply_branding(
     report["windows"] = patch_windows_runner(source_dir, cfg)
     report["android"] = patch_android(source_dir, cfg)
     report["arabic"] = patch_arabic_strings(source_dir, cfg)
+    report["ui_brand"] = patch_english_and_ui_links(source_dir, cfg)
     report["icons"] = [] if skip_icons else copy_brand_icons(source_dir)
     report["notice"] = write_agpl_notice(source_dir, cfg)
     return report

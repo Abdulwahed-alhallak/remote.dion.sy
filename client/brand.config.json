@@ -1,5 +1,6 @@
 {
-  "appName": "Dion Remote",
+  "appName": "DionRemote",
+  "appNameDisplay": "Dion Remote",
   "appNameAr": "دايون ريموت",
   "slug": "dion-remote",
   "org": "sy.dion",

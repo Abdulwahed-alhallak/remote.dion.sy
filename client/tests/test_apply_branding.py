@@ -172,7 +172,7 @@ def test_apply_branding_is_complete_and_idempotent(tmp_path: Path):
     # Verify core replacements
     cfg_rs = (tmp_path / "libs/hbb_common/src/config.rs").read_text(encoding="utf-8")
     assert 'RwLock::new("sy.dion".to_owned())' in cfg_rs
-    assert 'RwLock::new("Dion Remote".to_owned())' in cfg_rs
+    assert 'RwLock::new("DionRemote".to_owned())' in cfg_rs
     assert '&["remote.dion.sy"]' in cfg_rs
     assert f'RS_PUB_KEY: &str = "{test_key}";' in cfg_rs
 
