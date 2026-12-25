@@ -345,6 +345,176 @@ def patch_android(source_dir: Path, cfg: dict) -> list[str]:
                 if cur != content:
                     fp.write_text(content, encoding="utf-8")
                     changed.append(str(fp.relative_to(source_dir)))
+
+    # Brand mobile AppBar title ("Dion Remote" with space)
+    mob_home = source_dir / "flutter" / "lib" / "mobile" / "pages" / "home_page.dart"
+    if mob_home.exists():
+        htext = mob_home.read_text(encoding="utf-8")
+        horig = htext
+        htext = htext.replace("return Text(bind.mainGetAppNameSync());", f'return const Text("{app_name}");')
+        htext = htext.replace(
+            'title: Text("${bind.mainGetAppNameSync()} (Preview)"),',
+            f'title: const Text("{app_name} (Preview)"),',
+        )
+        if htext != horig:
+            mob_home.write_text(htext, encoding="utf-8")
+            changed.append(str(mob_home.relative_to(source_dir)))
+
+    # Restyle mobile ScamWarningDialog to Dion monochrome tokens while keeping anti-scam notice intact
+    mob_srv = source_dir / "flutter" / "lib" / "mobile" / "pages" / "server_page.dart"
+    if mob_srv.exists():
+        stext = mob_srv.read_text(encoding="utf-8")
+        sorig = stext
+        marker = "// dion-monochrome-scam-dialog"
+        if marker not in stext:
+            new_build = """  @override
+  Widget build(BuildContext context) {
+    // dion-monochrome-scam-dialog
+    final isButtonLocked = _countdown > 0;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final surface = isDark ? const Color(0xFF171717) : const Color(0xFFFFFFFF);
+    final borderColor = isDark ? const Color(0xFF393939) : const Color(0xFFDADADA);
+    final fgPrimary = isDark ? const Color(0xFFF5F5F5) : const Color(0xFF171717);
+    final fgSecondary = isDark ? const Color(0xFFD4D4D4) : const Color(0xFF404040);
+    final actionBg = isDark ? const Color(0xFFF2F2F2) : const Color(0xFF171717);
+    final actionFg = isDark ? const Color(0xFF171717) : const Color(0xFFFFFFFF);
+
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      contentPadding: EdgeInsets.zero,
+      content: SingleChildScrollView(
+        child: Container(
+          decoration: BoxDecoration(
+            color: surface,
+            borderRadius: BorderRadius.circular(16.0),
+            border: Border.all(color: borderColor, width: 1.0),
+          ),
+          padding: const EdgeInsets.all(22.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.warning_amber_rounded, color: fgPrimary, size: 22),
+                  const SizedBox(width: 8),
+                  Text(
+                    translate("Warning"),
+                    style: TextStyle(
+                      color: fgPrimary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 18.0,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                translate("scam_title"),
+                style: TextStyle(
+                  color: fgPrimary,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 19.0,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                "${translate("scam_text1")}\\n\\n${translate("scam_text2")}",
+                style: TextStyle(
+                  color: fgSecondary,
+                  fontWeight: FontWeight.w400,
+                  fontSize: 14.5,
+                  height: 1.45,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: <Widget>[
+                  Checkbox(
+                    value: show_warning,
+                    activeColor: actionBg,
+                    checkColor: actionFg,
+                    side: BorderSide(color: borderColor, width: 1.4),
+                    onChanged: (value) {
+                      setState(() {
+                        show_warning = value!;
+                      });
+                    },
+                  ),
+                  Expanded(
+                    child: Text(
+                      translate("Don't show again"),
+                      style: TextStyle(
+                        color: fgPrimary,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14.0,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  OutlinedButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: fgPrimary,
+                      side: BorderSide(color: borderColor, width: 1.0),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                    ),
+                    child: Text(
+                      translate("Decline"),
+                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.0),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  ElevatedButton(
+                    onPressed: isButtonLocked
+                        ? null
+                        : () {
+                            Navigator.of(context).pop();
+                            _serverModel.toggleService();
+                            if (show_warning) {
+                              bind.mainSetLocalOption(
+                                  key: "show-scam-warning", value: "N");
+                            }
+                          },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: actionBg,
+                      foregroundColor: actionFg,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                    ),
+                    child: Text(
+                      isButtonLocked
+                          ? "${translate("I Agree")} (${_countdown}s)"
+                          : translate("I Agree"),
+                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.0),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }"""
+            pat = r"  @override\r?\n  Widget build\(BuildContext context\) \{\r?\n    final isButtonLocked = _countdown > 0;[\s\S]*?contentPadding: EdgeInsets\.all\(0\.0\),\r?\n    \);\r?\n  \}"
+            stext, count = re.subn(pat, lambda _: new_build, stext, count=1)
+            if count != 1:
+                raise RuntimeError("Patch anchor not found for mobile ScamWarningDialog build()")
+        if stext != sorig:
+            mob_srv.write_text(stext, encoding="utf-8")
+            changed.append(str(mob_srv.relative_to(source_dir)))
     return changed
 
 
