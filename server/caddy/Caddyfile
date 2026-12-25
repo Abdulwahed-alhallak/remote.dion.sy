@@ -1,0 +1,42 @@
+{
+	email {$DION_TLS_EMAIL}
+}
+
+{$DION_REMOTE_DOMAIN} {
+	encode gzip zstd
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# Lightweight liveness endpoint probed by the Dion Remote portal
+	handle /api/health {
+		header Content-Type "application/json"
+		respond `{"ok":true,"service":"dion-remote","stack":"oss"}` 200
+	}
+
+	# WebSocket fallbacks over HTTPS 443 for restrictive ISPs / corporate firewalls
+	handle /ws/id {
+		reverse_proxy hbbs:21118
+	}
+
+	handle /ws/relay {
+		reverse_proxy hbbr:21119
+	}
+
+	# Free MIT rustdesk-api routes (client auth, address book, web admin, web client)
+	@api_routes path /api/* /_admin* /webclient* /webclient2* /static/* /assets/admin*
+	handle @api_routes {
+		reverse_proxy api:21114
+	}
+
+	# Dion Remote branded portal (static, zero external CDNs)
+	handle {
+		root * /srv/portal
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -1,0 +1,193 @@
+// Dion Creative 1.7.0. Generated. Use as a Flutter library.
+import 'dart:ui';
+
+abstract final class DionLight {
+  static const canvas = Color(0xfffafafa);
+  static const surface = Color(0xffffffff);
+  static const surfaceSubtle = Color(0xfff4f4f4);
+  static const surfaceHover = Color(0xffeeeeee);
+  static const surfaceSelected = Color(0xffe5e5e5);
+  static const text = Color(0xff171717);
+  static const textMuted = Color(0xff525252);
+  static const border = Color(0xffdadada);
+  static const borderControl = Color(0xff737373);
+  static const action = Color(0xff171717);
+  static const actionText = Color(0xffffffff);
+  static const actionHover = Color(0xff2b2b2b);
+  static const actionPressed = Color(0xff080808);
+  static const focus = Color(0xff171717);
+  static const successText = Color(0xff116344);
+  static const successSurface = Color(0xffeff9f3);
+  static const errorText = Color(0xffae3543);
+  static const errorSurface = Color(0xfffff1f2);
+  static const warningText = Color(0xff88500b);
+  static const warningSurface = Color(0xfffff7e8);
+  static const infoText = Color(0xff225da5);
+  static const infoSurface = Color(0xffeef5ff);
+  static const brand = Color(0xff0a0a0c);
+  static const brandOn = Color(0xffffffff);
+  static const waitingText = Color(0xff225da5);
+  static const waitingSurface = Color(0xffeef5ff);
+  static const categoryOne = Color(0xff171717);
+  static const categoryOneText = Color(0xffffffff);
+  static const categoryTwo = Color(0xff525252);
+  static const categoryTwoText = Color(0xffffffff);
+  static const categoryThree = Color(0xffdadada);
+  static const categoryThreeText = Color(0xff171717);
+  static const categoryFour = Color(0xfff4f4f4);
+  static const categoryFourText = Color(0xff171717);
+  static const controlRadius = 10.0;
+}
+
+abstract final class DionDark {
+  static const canvas = Color(0xff0a0a0c);
+  static const surface = Color(0xff171717);
+  static const surfaceSubtle = Color(0xff1f1f1f);
+  static const surfaceHover = Color(0xff292929);
+  static const surfaceSelected = Color(0xff333333);
+  static const text = Color(0xfff5f5f5);
+  static const textMuted = Color(0xffb5b5b5);
+  static const border = Color(0xff393939);
+  static const borderControl = Color(0xff909090);
+  static const action = Color(0xfff2f2f2);
+  static const actionText = Color(0xff171717);
+  static const actionHover = Color(0xffdadada);
+  static const actionPressed = Color(0xffbfbfbf);
+  static const focus = Color(0xfffafafa);
+  static const successText = Color(0xff71dfab);
+  static const successSurface = Color(0xff102820);
+  static const errorText = Color(0xffffa4ad);
+  static const errorSurface = Color(0xff331a20);
+  static const warningText = Color(0xfff5c877);
+  static const warningSurface = Color(0xff302619);
+  static const infoText = Color(0xff94c4ff);
+  static const infoSurface = Color(0xff182839);
+  static const brand = Color(0xffffffff);
+  static const brandOn = Color(0xff0a0a0c);
+  static const waitingText = Color(0xff94c4ff);
+  static const waitingSurface = Color(0xff182839);
+  static const categoryOne = Color(0xfff5f5f5);
+  static const categoryOneText = Color(0xff171717);
+  static const categoryTwo = Color(0xffb5b5b5);
+  static const categoryTwoText = Color(0xff171717);
+  static const categoryThree = Color(0xff393939);
+  static const categoryThreeText = Color(0xfff5f5f5);
+  static const categoryFour = Color(0xff1f1f1f);
+  static const categoryFourText = Color(0xfff5f5f5);
+  static const controlRadius = 10.0;
+}
+
+abstract final class DionNatural {
+  static const canvas = Color(0xfff1f1e9);
+  static const surface = Color(0xfffcfbf5);
+  static const surfaceSubtle = Color(0xffe6ebe1);
+  static const surfaceHover = Color(0xffdce8de);
+  static const surfaceSelected = Color(0xffc5ddd2);
+  static const text = Color(0xff192721);
+  static const textMuted = Color(0xff43584f);
+  static const border = Color(0xffcfd6ca);
+  static const borderControl = Color(0xff697d71);
+  static const action = Color(0xff141916);
+  static const actionText = Color(0xfffffef9);
+  static const actionHover = Color(0xff2b3530);
+  static const actionPressed = Color(0xff090d0b);
+  static const focus = Color(0xff236550);
+  static const successText = Color(0xff12583f);
+  static const successSurface = Color(0xffe2f2e5);
+  static const errorText = Color(0xff993638);
+  static const errorSurface = Color(0xfffcebe6);
+  static const warningText = Color(0xff79480b);
+  static const warningSurface = Color(0xfffcf1d8);
+  static const infoText = Color(0xff285777);
+  static const infoSurface = Color(0xffe6f1f4);
+  static const brand = Color(0xff0a0a0c);
+  static const brandOn = Color(0xffffffff);
+  static const waitingText = Color(0xff285777);
+  static const waitingSurface = Color(0xffe6f1f4);
+  static const categoryOne = Color(0xff192721);
+  static const categoryOneText = Color(0xfffcfbf5);
+  static const categoryTwo = Color(0xff43584f);
+  static const categoryTwoText = Color(0xfffcfbf5);
+  static const categoryThree = Color(0xffc5ddd2);
+  static const categoryThreeText = Color(0xff192721);
+  static const categoryFour = Color(0xffe6ebe1);
+  static const categoryFourText = Color(0xff192721);
+  static const controlRadius = 8.0;
+}
+
+abstract final class DionColorful {
+  static const canvas = Color(0xfff6f5fc);
+  static const surface = Color(0xffffffff);
+  static const surfaceSubtle = Color(0xfff8fafc);
+  static const surfaceHover = Color(0xfff3efff);
+  static const surfaceSelected = Color(0xffe9e0ff);
+  static const text = Color(0xff211c38);
+  static const textMuted = Color(0xff59546e);
+  static const border = Color(0xffe4dff0);
+  static const borderControl = Color(0xff64748b);
+  static const action = Color(0xff6138dc);
+  static const actionText = Color(0xffffffff);
+  static const actionHover = Color(0xff5028bc);
+  static const actionPressed = Color(0xff35207f);
+  static const focus = Color(0xff6138dc);
+  static const successText = Color(0xff09634f);
+  static const successSurface = Color(0xffe0f5ec);
+  static const errorText = Color(0xffa31344);
+  static const errorSurface = Color(0xfffce7ef);
+  static const warningText = Color(0xff754800);
+  static const warningSurface = Color(0xfffff2cd);
+  static const infoText = Color(0xff174f9b);
+  static const infoSurface = Color(0xffe5f0ff);
+  static const brand = Color(0xff0a0a0c);
+  static const brandOn = Color(0xffffffff);
+  static const waitingText = Color(0xff174f9b);
+  static const waitingSurface = Color(0xffe5f0ff);
+  static const categoryOne = Color(0xfff3efff);
+  static const categoryOneText = Color(0xff6138dc);
+  static const categoryTwo = Color(0xfff0fdfa);
+  static const categoryTwoText = Color(0xff0f766e);
+  static const categoryThree = Color(0xfffff7ed);
+  static const categoryThreeText = Color(0xff9a3412);
+  static const categoryFour = Color(0xfffff1f2);
+  static const categoryFourText = Color(0xffbe123c);
+  static const controlRadius = 10.0;
+}
+
+abstract final class DionWorkspace {
+  static const unit = 4.0;
+  static const radius = 8.0;
+  static const tool = 36.0;
+  static const row = 48.0;
+  static const rowDense = 36.0;
+  static const touch = 48.0;
+  static const toolbar = 56.0;
+  static const commandBar = 52.0;
+  static const masthead = 62.0;
+  static const mastheadCompact = 38.0;
+  static const composerRadius = 14.0;
+  static const pillRadius = 12.0;
+  static const selectionBar = 3.0;
+  static const rail = 224.0;
+  static const railMax = 360.0;
+  static const inspector = 288.0;
+  static const drawerMin = 200.0;
+  static const drawerMax = 900.0;
+}
+
+abstract final class DionSize {
+  static const control = 40.0;
+  static const touch = 48.0;
+  static const icon = 20.0;
+  static const rail = 248.0;
+  static const reading = 760.0;
+  static const focus = 2.0;
+  static const focusOffset = 2.0;
+  static const caption = 12.0;
+  static const label = 14.0;
+  static const body = 16.0;
+  static const heading = 24.0;
+  static const display = 32.0;
+  static const radius = 6.0;
+  static const bodyLineHeight = 1.65;
+  static const headingLineHeight = 1.35;
+}

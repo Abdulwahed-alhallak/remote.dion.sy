@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-dion data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A0C">
+  <title>دايون ريموت · Dion Remote</title>
+  <meta name="description" content="تحكم عن بُعد مفتوح المصدر ومجاني بهوية دايون الإبداعية">
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=dion-remote-20261225">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=dion-remote-20261225">
+  <link rel="manifest" href="manifest.json?v=dion-remote-20261225">
+  <link rel="stylesheet" href="assets/design-system/dion.css?v=dion-remote-20261225">
+  <link rel="stylesheet" href="assets/design-system/components.css?v=dion-remote-20261225">
+  <link rel="stylesheet" href="assets/design-system/workspace.css?v=dion-remote-20261225">
+  <link rel="stylesheet" href="portal.css?v=dion-remote-20261225">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">انتقال للمحتوى</a>
+
+  <header class="dr-header" role="banner">
+    <div class="dr-container dr-header-inner">
+      <a class="dr-brand" href="#top" aria-label="Dion Remote">
+        <img
+          class="dr-wordmark dr-wordmark-light"
+          src="assets/brand/wordmark-navy.png?v=dion-remote-20261225"
+          alt="Dion Creative"
+          width="180"
+          height="49"
+        >
+        <img
+          class="dr-wordmark dr-wordmark-dark"
+          src="assets/brand/wordmark-white.png?v=dion-remote-20261225"
+          alt="Dion Creative"
+          width="180"
+          height="49"
+        >
+        <img
+          class="dr-symbol dr-symbol-light"
+          src="assets/brand/symbol-navy.png?v=dion-remote-20261225"
+          alt="Dion"
+          width="32"
+          height="32"
+        >
+        <img
+          class="dr-symbol dr-symbol-dark"
+          src="assets/brand/symbol-white.png?v=dion-remote-20261225"
+          alt="Dion"
+          width="32"
+          height="32"
+        >
+        <span class="dr-brand-divider" aria-hidden="true"></span>
+        <span class="dr-brand-product" data-i18n="productName">دايون ريموت</span>
+      </a>
+
+      <nav class="dr-nav" aria-label="Primary">
+        <a href="#downloads" data-i18n="navDownloads">التحميل</a>
+        <a href="#setup" data-i18n="navSetup">الإعداد</a>
+        <a href="#modes" data-i18n="navModes">الاستخدام</a>
+        <a href="#research" data-i18n="navOpenSource">المصدر</a>
+      </nav>
+
+      <div class="dr-actions">
+        <div class="dr-theme-group" role="group" aria-label="Theme">
+          <button type="button" class="dr-icon-btn" data-theme-set="light" aria-pressed="true" title="Light">
+            <img src="assets/design-system/icons/sun.svg" alt="" width="18" height="18">
+          </button>
+          <button type="button" class="dr-icon-btn" data-theme-set="dark" aria-pressed="false" title="Dark">
+            <img src="assets/design-system/icons/moon.svg" alt="" width="18" height="18">
+          </button>
+          <button type="button" class="dr-icon-btn" data-theme-set="natural" aria-pressed="false" title="Natural">
+            <img src="assets/design-system/icons/leaf.svg" alt="" width="18" height="18">
+          </button>
+        </div>
+        <button type="button" class="dr-btn dr-btn-ghost dr-lang-btn" id="lang-toggle" aria-label="Toggle language">
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="dr-hero">
+      <div class="dr-hero-pattern" aria-hidden="true"></div>
+      <div class="dr-container dr-hero-grid">
+        <div class="dr-hero-copy">
+          <div class="dr-status-row">
+            <span class="dr-pill" id="server-status-pill" data-state="checking">
+              <span class="dr-dot" aria-hidden="true"></span>
+              <span id="server-status-label" data-i18n="statusChecking">فحص الخادم</span>
+            </span>
+            <span class="dr-pill dr-pill-neutral">
+              <bdi>AGPL-3.0</bdi>
+            </span>
+          </div>
+
+          <h1 class="dr-title" data-i18n="heroTitle">دايون ريموت</h1>
+          <p class="dr-subtitle" data-i18n="heroSubtitle">تحكم سريع ومجاني بالكامل</p>
+
+          <div class="dr-cta-row">
+            <a href="#downloads" class="dr-btn dr-btn-primary">
+              <img src="assets/design-system/icons/download.svg" alt="" width="18" height="18" class="dr-invert-on-primary">
+              <span data-i18n="ctaDownload">تحميل التطبيق</span>
+            </a>
+            <a href="#setup" class="dr-btn dr-btn-secondary">
+              <img src="assets/design-system/icons/settings.svg" alt="" width="18" height="18">
+              <span data-i18n="ctaSetup">إعداد سريع</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="dr-card dr-hero-panel" aria-label="Server endpoints">
+          <div class="dr-panel-head">
+            <img src="assets/icons/dion-remote-icon.svg?v=dion-remote-20261225" alt="Dion Remote" width="44" height="44">
+            <div>
+              <h2 class="dr-card-title" data-i18n="panelTitle">بيانات الخادم</h2>
+              <p class="dr-card-note" id="server-status-note" data-i18n="statusNoteChecking">جارٍ فحص المسار الحي</p>
+            </div>
+          </div>
+
+          <dl class="dr-kv-list">
+            <div class="dr-kv-item">
+              <dt data-i18n="kvHost">المضيف</dt>
+              <dd><bdi>remote.dion.sy</bdi></dd>
+            </div>
+            <div class="dr-kv-item">
+              <dt data-i18n="kvRelay">التمرير</dt>
+              <dd><bdi>remote.dion.sy:21117</bdi></dd>
+            </div>
+            <div class="dr-kv-item">
+              <dt data-i18n="kvFallback">الاحتياطي</dt>
+              <dd><bdi>wss://remote.dion.sy/ws/relay</bdi></dd>
+            </div>
+            <div class="dr-kv-item">
+              <dt data-i18n="kvBase">المحرك</dt>
+              <dd><bdi>RustDesk 1.5.5</bdi></dd>
+            </div>
+          </dl>
+
+          <div class="dr-panel-actions">
+            <a class="dr-btn dr-btn-ghost dr-btn-sm" href="/webclient/" rel="nofollow">
+              <img src="assets/design-system/icons/web.svg" alt="" width="16" height="16">
+              <span data-i18n="openWeb">عميل الويب</span>
+            </a>
+            <a class="dr-btn dr-btn-ghost dr-btn-sm" href="/_admin/" rel="nofollow">
+              <img src="assets/design-system/icons/shield.svg" alt="" width="16" height="16">
+              <span data-i18n="openAdmin">لوحة الإدارة</span>
+            </a>
+            <button type="button" class="dr-btn dr-btn-ghost dr-btn-sm" id="btn-recheck">
+              <img src="assets/design-system/icons/refresh.svg" alt="" width="16" height="16">
+              <span data-i18n="recheck">إعادة فحص</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="downloads" class="dr-section">
+      <div class="dr-container">
+        <div class="dr-section-head">
+          <h2 class="dr-section-title" data-i18n="downloadsTitle">نسخ التطبيق</h2>
+          <p class="dr-section-note" id="release-meta" data-i18n="downloadsPendingNote">تُضاف الروابط بعد البناء</p>
+        </div>
+
+        <div class="dr-grid-3" id="downloads-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="modes" class="dr-section dr-section-subtle">
+      <div class="dr-container">
+        <div class="dr-section-head">
+          <h2 class="dr-section-title" data-i18n="modesTitle">أوضاع العمل</h2>
+          <p class="dr-section-note" data-i18n="modesNote">دعم الزبائن وأجهزة الشركة</p>
+        </div>
+
+        <div class="dr-grid-3">
+          <article class="dr-card">
+            <div class="dr-icon-badge">
+              <img src="assets/design-system/icons/desktop.svg" alt="" width="20" height="20">
+            </div>
+            <h3 class="dr-card-title" data-i18n="modeClientTitle">دعم الزبائن</h3>
+            <p class="dr-card-note" data-i18n="modeClientNote">تشغيل مباشر بلا تثبيت</p>
+          </article>
+
+          <article class="dr-card">
+            <div class="dr-icon-badge">
+              <img src="assets/design-system/icons/lock.svg" alt="" width="20" height="20">
+            </div>
+            <h3 class="dr-card-title" data-i18n="modeWorkTitle">أجهزة العمل</h3>
+            <p class="dr-card-note" data-i18n="modeWorkNote">وصول دائم وصلاحيات النظام</p>
+          </article>
+
+          <article class="dr-card">
+            <div class="dr-icon-badge">
+              <img src="assets/design-system/icons/shield.svg" alt="" width="20" height="20">
+            </div>
+            <h3 class="dr-card-title" data-i18n="modeFirewallTitle">شبكات مقيدة</h3>
+            <p class="dr-card-note" data-i18n="modeFirewallNote">تجاوز عبر منفذ 443</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup" class="dr-section">
+      <div class="dr-container">
+        <div class="dr-section-head">
+          <h2 class="dr-section-title" data-i18n="setupTitle">مولّد الإعداد</h2>
+          <p class="dr-section-note" data-i18n="setupNote">ربط فوري بالخادم الخاص</p>
+        </div>
+
+        <div class="dr-card dr-config-card">
+          <form id="config-form" class="dr-form-grid" novalidate>
+            <div class="dr-field">
+              <label for="cfg-host" data-i18n="lblHost">المضيف</label>
+              <input id="cfg-host" name="host" type="text" dir="ltr" value="remote.dion.sy" required autocomplete="off">
+            </div>
+            <div class="dr-field">
+              <label for="cfg-relay" data-i18n="lblRelay">التمرير</label>
+              <input id="cfg-relay" name="relay" type="text" dir="ltr" value="remote.dion.sy:21117" autocomplete="off">
+            </div>
+            <div class="dr-field">
+              <label for="cfg-api" data-i18n="lblApi">واجهة API</label>
+              <input id="cfg-api" name="api" type="url" dir="ltr" value="https://remote.dion.sy" autocomplete="off">
+            </div>
+            <div class="dr-field">
+              <label for="cfg-key" data-i18n="lblKey">المفتاح العام</label>
+              <input id="cfg-key" name="key" type="text" dir="ltr" placeholder="id_ed25519.pub" required autocomplete="off">
+            </div>
+
+            <div class="dr-form-actions">
+              <button type="submit" class="dr-btn dr-btn-primary">
+                <img src="assets/design-system/icons/code.svg" alt="" width="18" height="18" class="dr-invert-on-primary">
+                <span data-i18n="btnGenerate">توليد الرمز</span>
+              </button>
+              <span class="dr-form-feedback" id="cfg-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div class="dr-output" id="cfg-output" hidden>
+            <div class="dr-output-block">
+              <div class="dr-output-head">
+                <span data-i18n="outToken">رمز الإعداد</span>
+                <button type="button" class="dr-btn dr-btn-ghost dr-btn-sm" data-copy-target="cfg-token">
+                  <img src="assets/design-system/icons/copy.svg" alt="" width="16" height="16">
+                  <span data-i18n="btnCopy">نسخ</span>
+                </button>
+              </div>
+              <pre id="cfg-token" class="dr-code" dir="ltr"></pre>
+            </div>
+
+            <div class="dr-output-block">
+              <div class="dr-output-head">
+                <span data-i18n="outCli">أمر ويندوز</span>
+                <button type="button" class="dr-btn dr-btn-ghost dr-btn-sm" data-copy-target="cfg-cli">
+                  <img src="assets/design-system/icons/copy.svg" alt="" width="16" height="16">
+                  <span data-i18n="btnCopy">نسخ</span>
+                </button>
+              </div>
+              <pre id="cfg-cli" class="dr-code" dir="ltr"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="dr-section dr-section-subtle">
+      <div class="dr-container">
+        <div class="dr-section-head">
+          <h2 class="dr-section-title" data-i18n="researchTitle">بحث GitHub</h2>
+          <p class="dr-section-note" data-i18n="researchNote">مشاريع مفتوحة المصدر موثقة</p>
+        </div>
+
+        <div class="dr-table-wrap">
+          <table class="dr-table">
+            <thead>
+              <tr>
+                <th data-i18n="thRepo">المشروع</th>
+                <th data-i18n="thStars">النجوم</th>
+                <th data-i18n="thLicense">الرخصة</th>
+                <th data-i18n="thStack">التقنية</th>
+                <th data-i18n="thStatus">الاختيار</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="dr-row-selected">
+                <td><bdi>rustdesk/rustdesk</bdi></td>
+                <td class="dr-num">137,540</td>
+                <td><bdi>AGPL-3.0</bdi></td>
+                <td><bdi>Rust · Flutter</bdi></td>
+                <td><span class="dr-pill dr-pill-success" data-i18n="pickActive">معتمد</span></td>
+              </tr>
+              <tr>
+                <td><bdi>rustdesk/rustdesk-server</bdi></td>
+                <td class="dr-num">11,055</td>
+                <td><bdi>AGPL-3.0</bdi></td>
+                <td><bdi>Rust · hbbs/hbbr</bdi></td>
+                <td><span class="dr-pill dr-pill-success" data-i18n="pickActive">معتمد</span></td>
+              </tr>
+              <tr>
+                <td><bdi>lejianwen/rustdesk-api</bdi></td>
+                <td class="dr-num">3,307</td>
+                <td><bdi>MIT</bdi></td>
+                <td><bdi>Go · Web Admin</bdi></td>
+                <td><span class="dr-pill dr-pill-success" data-i18n="pickActive">معتمد</span></td>
+              </tr>
+              <tr>
+                <td><bdi>LewisOrton/tailremote</bdi></td>
+                <td class="dr-num">16,631</td>
+                <td><bdi>AGPL-3.0</bdi></td>
+                <td><bdi>C · Tailscale</bdi></td>
+                <td><span class="dr-pill dr-pill-neutral" data-i18n="pickInternal">داخلي فقط</span></td>
+              </tr>
+              <tr>
+                <td><bdi>kunkundi/crossdesk</bdi></td>
+                <td class="dr-num">14,877</td>
+                <td><bdi>GPL-3.0</bdi></td>
+                <td><bdi>C++ · WebRTC</bdi></td>
+                <td><span class="dr-pill dr-pill-neutral" data-i18n="pickAlt">بديل</span></td>
+              </tr>
+              <tr>
+                <td><bdi>Ylianst/MeshCentral</bdi></td>
+                <td class="dr-num">7,970</td>
+                <td><bdi>Apache-2.0</bdi></td>
+                <td><bdi>Node.js · RMM</bdi></td>
+                <td><span class="dr-pill dr-pill-neutral" data-i18n="pickRmm">إدارة أسطول</span></td>
+              </tr>
+              <tr>
+                <td><bdi>sqlpxc/airhand</bdi></td>
+                <td class="dr-num">2,601</td>
+                <td><bdi>MIT</bdi></td>
+                <td><bdi>Rust · QUIC</bdi></td>
+                <td><span class="dr-pill dr-pill-neutral" data-i18n="pickFuture">مراقب مستقبلاً</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dr-footer">
+    <div class="dr-container dr-footer-inner">
+      <div class="dr-footer-brand">
+        <span data-i18n="footerOrg">دايون الإبداعية</span>
+        <span class="dr-sep" aria-hidden="true">·</span>
+        <bdi>Remote.dion.sy</bdi>
+      </div>
+      <div class="dr-footer-links">
+        <span data-i18n="footerNotice">مبني على RustDesk الحر</span>
+        <a href="https://github.com/rustdesk/rustdesk" target="_blank" rel="noopener noreferrer">
+          <bdi>AGPL-3.0</bdi>
+        </a>
+        <a href="https://branding.dion.sy" target="_blank" rel="noopener noreferrer">
+          <bdi>branding.dion.sy</bdi>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="portal.js?v=dion-remote-20261225"></script>
+</body>
+</html>

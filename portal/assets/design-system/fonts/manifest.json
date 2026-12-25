@@ -1,0 +1,34 @@
+[
+  {
+    "file": "Inter-Variable.ttf",
+    "sha256": "cf3cb43b0366e2dc6df60e1132b1c9a4c15777f0cd8e5a53e0c15124003e9ed4"
+  },
+  {
+    "file": "Inter-LICENSE.txt",
+    "sha256": "4d7d9c95e7d7f2f0ebf76d5e0b344826b74e903a34028ee18ab54bb639e45906"
+  },
+  {
+    "file": "Vazirmatn-Variable.ttf",
+    "sha256": "696249a2c74b39ffdef55de4df2809c5b639d3ff80d618d8160a095d2fd49dca"
+  },
+  {
+    "file": "Vazirmatn-OFL.txt",
+    "sha256": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31"
+  },
+  {
+    "file": "Cairo-OFL.txt",
+    "sha256": "a4554e1799d42e1405924b61eb0e0722ae1623b1f1f07f995348f96c496362a9"
+  },
+  {
+    "file": "cairo-SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2",
+    "sha256": "748022f50c427456ad66031e855349be3448ee1f05a5f1eb59574ebe0c686749"
+  },
+  {
+    "file": "cairo-SLXVc1nY6HkvangtZmpQdkhzfH5lkSscSCyS4J0.woff2",
+    "sha256": "da6ada83c3a87c2f0211325dc0a123702e1d4a940958b3e943ac4f37b31d5371"
+  },
+  {
+    "file": "cairo-SLXVc1nY6HkvangtZmpQdkhzfH5lkSscRiyS.woff2",
+    "sha256": "82c13cbd1352d76e97c3d335caa912ae68fecdc3949a43cf8d149eb892384c1b"
+  }
+]

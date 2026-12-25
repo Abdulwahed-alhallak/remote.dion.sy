@@ -1,0 +1,108 @@
+name: dion-remote
+
+networks:
+  dion-remote-net:
+    driver: bridge
+
+services:
+  hbbs:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: dion-remote-hbbs
+    restart: unless-stopped
+    command: hbbs -r ${DION_REMOTE_RELAY:-remote.dion.sy:21117} -k _
+    environment:
+      - TZ=${DION_TIMEZONE:-Asia/Damascus}
+      - ALWAYS_USE_RELAY=N
+    volumes:
+      - ./data/server:/root
+    ports:
+      - "21115:21115"
+      - "21116:21116"
+      - "21116:21116/udp"
+      - "127.0.0.1:21118:21118"
+    networks:
+      - dion-remote-net
+    depends_on:
+      - hbbr
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  hbbr:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: dion-remote-hbbr
+    restart: unless-stopped
+    command: hbbr -k _
+    environment:
+      - TZ=${DION_TIMEZONE:-Asia/Damascus}
+    volumes:
+      - ./data/server:/root
+    ports:
+      - "21117:21117"
+      - "127.0.0.1:21119:21119"
+    networks:
+      - dion-remote-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  api:
+    image: lejianwen/rustdesk-api:v2.7
+    container_name: dion-remote-api
+    restart: unless-stopped
+    environment:
+      - TZ=${DION_TIMEZONE:-Asia/Damascus}
+      - RUSTDESK_API_LANG=${RUSTDESK_API_LANG:-en}
+      - RUSTDESK_API_KEY_FILE=/data/id_ed25519.pub
+      - RUSTDESK_API_RUSTDESK_ID_SERVER=${DION_REMOTE_DOMAIN:-remote.dion.sy}:21116
+      - RUSTDESK_API_RUSTDESK_RELAY_SERVER=${DION_REMOTE_RELAY:-remote.dion.sy:21117}
+      - RUSTDESK_API_RUSTDESK_API_SERVER=https://${DION_REMOTE_DOMAIN:-remote.dion.sy}
+      - RUSTDESK_API_RUSTDESK_PERSONAL=1
+      - RUSTDESK_API_APP_REGISTER=${RUSTDESK_API_REGISTER:-false}
+      - RUSTDESK_API_JWT_KEY=${RUSTDESK_API_JWT_KEY:?Set RUSTDESK_API_JWT_KEY in server/.env}
+      - RUSTDESK_API_APP_SHOW_SWAGGER=0
+    volumes:
+      - ./data/server:/data:ro
+      - ./data/api:/app/data
+    ports:
+      - "127.0.0.1:21114:21114"
+    networks:
+      - dion-remote-net
+    depends_on:
+      - hbbs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2.8-alpine
+    container_name: dion-remote-caddy
+    restart: unless-stopped
+    environment:
+      - DION_REMOTE_DOMAIN=${DION_REMOTE_DOMAIN:-remote.dion.sy}
+      - DION_TLS_EMAIL=${DION_TLS_EMAIL:-admin@dion.sy}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../portal:/srv/portal:ro
+      - ./caddy_data:/data
+      - ./caddy_config:/config
+    networks:
+      - dion-remote-net
+    depends_on:
+      - api
+      - hbbs
+      - hbbr
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,37 @@
+Dion Remote License & Third-Party Notices
+==========================================
+
+This repository packages branding assets, self-hosting deployment templates,
+patch automation, and a web portal for Dion Remote (remote.dion.sy).
+
+Upstream Open-Source Components & Licenses
+------------------------------------------
+
+1. RustDesk Client (tag 1.5.5) and hbb_common
+   Repository: https://github.com/rustdesk/rustdesk
+   License: GNU Affero General Public License v3.0 (AGPL-3.0)
+   Full license text: https://www.gnu.org/licenses/agpl-3.0.html
+
+   Modified binaries built from RustDesk via client/scripts/apply-dion-branding.py
+   and distributed to end users or operated over a network MUST provide the
+   corresponding modified source code under AGPL-3.0.
+
+2. RustDesk Server (hbbs / hbbr, tag 1.1.16)
+   Repository: https://github.com/rustdesk/rustdesk-server
+   License: GNU Affero General Public License v3.0 (AGPL-3.0)
+
+3. rustdesk-api (tag v2.7)
+   Repository: https://github.com/lejianwen/rustdesk-api
+   License: MIT License
+
+4. Fonts (branding/design-system/fonts/)
+   - Inter: SIL Open Font License / Inter-LICENSE.txt
+   - Vazirmatn: SIL Open Font License / Vazirmatn-OFL.txt
+   - Cairo: SIL Open Font License / Cairo-OFL.txt
+
+Trademarks & Affiliation
+------------------------
+
+Dion Creative (دايون الإبداعية) visual identity assets in branding/ remain
+the property of Dion Creative and are isolated to Dion Remote.
+Dion Remote is NOT an official release of RustDesk / Purslane Tech Pte. Ltd.

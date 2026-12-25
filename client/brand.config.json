@@ -1,0 +1,31 @@
+{
+  "appName": "Dion Remote",
+  "appNameAr": "دايون ريموت",
+  "slug": "dion-remote",
+  "org": "sy.dion",
+  "company": "Dion Creative",
+  "applicationId": "sy.dion.remote",
+  "domain": "remote.dion.sy",
+  "rendezvousServer": "remote.dion.sy",
+  "relayServer": "remote.dion.sy:21117",
+  "apiServer": "https://remote.dion.sy",
+  "websiteUrl": "https://remote.dion.sy",
+  "sourceRepoUrl": "https://github.com/Abdulwahed-alhallak/remote.dion.sy",
+  "upstream": {
+    "repo": "https://github.com/rustdesk/rustdesk.git",
+    "tag": "1.5.5",
+    "hbbCommonSha": "4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae",
+    "license": "AGPL-3.0"
+  },
+  "theme": {
+    "lightCanvas": "0xFFFAFAFA",
+    "lightSurface": "0xFFFFFFFF",
+    "lightAction": "0xFF171717",
+    "lightBorder": "0xFFDADADA",
+    "lightIdColor": "0xFF171717",
+    "darkCanvas": "0xFF0A0A0C",
+    "darkSurface": "0xFF171717",
+    "darkAction": "0xFFF2F2F2",
+    "darkTextOnAction": "0xFF171717"
+  }
+}

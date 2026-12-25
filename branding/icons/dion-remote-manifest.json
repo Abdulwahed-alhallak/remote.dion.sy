@@ -1,0 +1,119 @@
+{
+  "brand": "Dion Remote",
+  "parentBrand": "Dion Creative",
+  "brandVersion": "1.7.0",
+  "sourceSymbolSha256": "52f114d819b4d13fdde5aae5b05eff88e8f6e55a0e654f0dbde235b43e3efe3d",
+  "generatedAt": "2026-12-25",
+  "assets": [
+    {
+      "file": "apple-touch-icon.png",
+      "bytes": 2048,
+      "sha256": "9dae4188a10fc2fa19716e2da83c284d553e4d720b6d2eaed63344bfc14e8ad5"
+    },
+    {
+      "file": "dion-remote-header.svg",
+      "bytes": 928,
+      "sha256": "4511186920fd2eed4a69672bd99ecdc58e3c5407d624f88a594ce1bf8c260b61"
+    },
+    {
+      "file": "dion-remote-icon.svg",
+      "bytes": 803,
+      "sha256": "043246b5082b76627fe74c204a652317ce09984db31def83065abcd37cb52172"
+    },
+    {
+      "file": "dion-remote-square.svg",
+      "bytes": 799,
+      "sha256": "6491b71ed5a0f56abbe25f371dbed30b6c240d17f613382060a1135e373afd60"
+    },
+    {
+      "file": "dion-remote-tray.svg",
+      "bytes": 739,
+      "sha256": "3718cd519a5487ce2ec84f6586d36330f4fb1cda28dde8f40a6736b712f2ba77"
+    },
+    {
+      "file": "dion-remote.ico",
+      "bytes": 14189,
+      "sha256": "508f6e3ef34a171b9013c25a40bd256c5efc206c5d1db97735e9c4e3c763d33a"
+    },
+    {
+      "file": "icon-128.png",
+      "bytes": 3130,
+      "sha256": "8f48c6de1895a21ceaf802d3a08a420f86a9313fc15680988bd94f05a5315f53"
+    },
+    {
+      "file": "icon-16.png",
+      "bytes": 355,
+      "sha256": "7a44440a51c37007bd7516cd776afcdbd1a4277e9744c2460eb832750ce2a09d"
+    },
+    {
+      "file": "icon-192.png",
+      "bytes": 4990,
+      "sha256": "0a8d759cadaabbe6e6a51d3c635f588ee0b36e7201c996f80bf1c821f3ce6927"
+    },
+    {
+      "file": "icon-24.png",
+      "bytes": 551,
+      "sha256": "1605a07f00d98b5f5fcba47cc5a471f3b270e4d764e9661629a3c70bfd7ff65b"
+    },
+    {
+      "file": "icon-256.png",
+      "bytes": 6636,
+      "sha256": "bf64cc66b070b6d649819aa1353154d7f937521bbd79914ca69c249a14d32355"
+    },
+    {
+      "file": "icon-32.png",
+      "bytes": 724,
+      "sha256": "566ef62e4095944f334cf35f15758da025a7d8c7b929a2ec69695d6ee8888c8d"
+    },
+    {
+      "file": "icon-48.png",
+      "bytes": 1199,
+      "sha256": "aa7c6f78a892a437bee604ddf98a6045e238a44bc733849955e0779fcb222bef"
+    },
+    {
+      "file": "icon-512.png",
+      "bytes": 14588,
+      "sha256": "c83a01b6a00b8be51e928b6ec2e269c019bdbc7c17eed9b42835f4b92c4df3c0"
+    },
+    {
+      "file": "icon-64.png",
+      "bytes": 1476,
+      "sha256": "f598f3144c220f8da99fceae9557e162d18d1017aedc04fb6208afbbf4b675ef"
+    },
+    {
+      "file": "pwa-192x192.png",
+      "bytes": 2192,
+      "sha256": "3c5a31e67ef8de6d5e4ccd4691003c615c174a708ca223f04a5a8ee76c91306a"
+    },
+    {
+      "file": "pwa-512x512.png",
+      "bytes": 6601,
+      "sha256": "2efd2ff16f0337ea3520e480788e9ba4ab2fbd8b35c1e08c268ebdfa65e81157"
+    },
+    {
+      "file": "tray-16.png",
+      "bytes": 385,
+      "sha256": "986f923132205161418cedaf900a3ef2cea1d0e7b2750323466890d5406a7ce1"
+    },
+    {
+      "file": "tray-24.png",
+      "bytes": 538,
+      "sha256": "9510abfab892eae50691a78bd942b28e1163f5c32602c4bb95c06928ea077c1e"
+    },
+    {
+      "file": "tray-32.png",
+      "bytes": 681,
+      "sha256": "6928dde2d2db954d6794229bc658958f1bc4e647dc370d1d7ab35d14a9336eff"
+    },
+    {
+      "file": "tray-48.png",
+      "bytes": 987,
+      "sha256": "74082fd525abc745cd88b214290741cf908492711ca15fcbdfd0159c4af096f6"
+    },
+    {
+      "file": "tray-icon.ico",
+      "bytes": 2661,
+      "sha256": "261a08a42dbbe6b6966a4e0edd03b66da70e2c8d3554aab5eebcb0be9749049e"
+    }
+  ]
+}

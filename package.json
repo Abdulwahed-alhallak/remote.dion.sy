@@ -1,0 +1,13 @@
+{
+  "name": "dion-remote",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dion Remote (Remote.dion.sy) self-hosted open-source remote desktop kit",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "check:brand": "node scripts/check-brand-isolation.mjs",
+    "test:client": "python -m pytest client/tests -v",
+    "test:portal": "F:\\Apps\\branding.dion.sy\\.venv\\Scripts\\python.exe tests/portal_qa.py",
+    "verify": "npm run check:brand && npm run test:client"
+  }
+}

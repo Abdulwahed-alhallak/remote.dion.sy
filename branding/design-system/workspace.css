@@ -1,0 +1,859 @@
+/* Asset manager. Import after dion.css and components.css. */
+.dion-admin,
+.da-review,
+.app-study {
+  --bg: var(--dion-color-canvas);
+  --surface: var(--dion-color-surface);
+  --step: var(--dion-color-surface-subtle);
+  --hover: var(--dion-color-surface-hover);
+  --selected: var(--dion-color-surface-selected);
+  --text: var(--dion-color-text);
+  --muted: var(--dion-color-text-muted);
+  --border: var(--dion-color-border);
+  --control: var(--dion-color-border-control);
+  --action: var(--dion-color-action);
+  --on: var(--dion-color-action-text);
+  --tool: var(--dion-workspace-tool);
+  --corner: var(--dion-workspace-radius);
+  --line: var(--dion-workspace-row);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+:where(.dion-admin, .app-study, .da-review) :is(button, input, select, a) {
+  font: inherit;
+  border-radius: var(--corner);
+  min-width: 0;
+  max-width: 100%;
+}
+:where(.dion-admin, .app-study, .da-review) :is(button, input, select, a):focus-visible {
+  outline: var(--dion-size-focus) solid var(--dion-color-focus);
+  outline-offset: var(--dion-size-focus-offset);
+}
+.da-heading,
+.da-heading > div,
+.da-heading p,
+.da-heading h1 {
+  margin: 0;
+  max-width: 100%;
+}
+.da-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin-block: 4px 24px;
+}
+.da-heading h1 {
+  font-size: clamp(1.625rem, 2.1vw, 2rem);
+  font-weight: 620;
+  line-height: 1.35;
+}
+.da-heading h1:lang(en) {
+  letter-spacing: -0.043em;
+}
+.da-heading p {
+  text-wrap: pretty;
+  color: var(--muted);
+  margin-block-start: 4px;
+  font-size: 0.875rem;
+}
+.da-heading button.da-primary {
+  background: var(--action);
+  color: var(--on);
+  border: 1px solid var(--action);
+  padding: 6px 14px;
+  min-height: var(--tool);
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  line-height: 1.45;
+}
+.da-heading .da-primary:hover:enabled {
+  background: var(--dion-color-action-hover);
+}
+.da-heading .da-primary:active:enabled {
+  background: var(--dion-color-action-pressed);
+}
+.dion-admin :disabled {
+  cursor: not-allowed;
+}
+.da-primary:disabled {
+  opacity: 0.68;
+}
+.da-tabs {
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  border-block-end: 1px solid var(--border);
+}
+.da-tabs button {
+  min-width: var(--tool);
+  justify-content: center;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 500;
+  min-height: max(44px, var(--tool));
+  padding: 4px 0 10px;
+  position: relative;
+  color: var(--muted);
+  text-align: start;
+  border-radius: 0;
+}
+.da-tabs button:hover,
+.da-tabs button[aria-pressed="true"] {
+  color: var(--text);
+}
+.da-tabs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: currentColor;
+}
+.da-tabs span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  min-width: 24px;
+  padding: 1px 6px;
+  background: var(--hover);
+  border-radius: 6px;
+  color: var(--muted);
+}
+.da-tabs button[aria-pressed="true"] span {
+  color: var(--text);
+  background: var(--selected);
+}
+.da-bar,
+.da-summary,
+.da-handoff,
+.da-pagination,
+.da-review .actions,
+.da-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.da-bar {
+  margin-block: 20px 16px;
+}
+.da-query,
+.da-select,
+.da-square {
+  background: var(--surface);
+  border: 1px solid var(--control);
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  min-height: var(--tool);
+  border-radius: var(--corner);
+  color: var(--muted);
+  max-width: 100%;
+  min-width: 0;
+}
+.da-query {
+  flex: 1 1 16rem;
+  gap: 8px;
+  padding-inline: 12px 6px;
+}
+.da-query input,
+.da-select select {
+  display: block;
+  font-size: inherit;
+  line-height: 1.5;
+  color: var(--text);
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding-block: 4px;
+  min-height: calc(var(--tool) - 2px);
+}
+.da-query input:placeholder-shown {
+  direction: inherit;
+}
+.da-query input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.da-select select {
+  appearance: none;
+  padding-inline: 34px 32px;
+  cursor: pointer;
+  background: var(--surface);
+  text-overflow: ellipsis;
+}
+.da-select option {
+  background: var(--surface);
+  color: var(--text);
+}
+.da-select svg {
+  position: absolute;
+  pointer-events: none;
+  inset-inline-start: 11px;
+}
+.da-select svg:last-child {
+  inset-inline: auto 10px;
+}
+.da-select:hover,
+.da-select:focus-within,
+.da-query:focus-within,
+.da-query:hover {
+  border-color: var(--text);
+}
+.da-bar :is(.da-query, .da-select):focus-within {
+  outline: 2px solid var(--dion-color-focus);
+  outline-offset: 2px;
+}
+.da-bar :is(input, select):focus-visible {
+  outline: none;
+}
+.da-square {
+  width: var(--tool);
+  justify-content: center;
+  color: var(--text);
+}
+.da-square:not(:disabled):hover,
+.da-square[aria-pressed="true"] {
+  background: var(--hover);
+}
+.da-square[aria-pressed="true"] {
+  outline: 1px solid currentColor;
+  outline-offset: -2px;
+}
+.da-order {
+  display: none;
+}
+.da-square:disabled {
+  color: var(--muted);
+  border-color: var(--border);
+}
+.da-summary,
+.da-notice {
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: var(--corner);
+  margin-block: 0 12px;
+  background: var(--selected);
+}
+.da-summary button,
+.da-notice button,
+.da-empty button {
+  min-height: var(--tool);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.da-job:not(:empty) {
+  margin-block: 0 12px;
+  color: var(--muted);
+}
+.da-notice {
+  background: var(--dion-color-error-surface);
+}
+.da-notice,
+.da-notice p {
+  color: var(--dion-color-error-text);
+}
+.dion-admin [hidden] {
+  display: none;
+}
+.da-list {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--corner) + 2px);
+  background: var(--surface);
+  scroll-margin-block-start: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.da-list table {
+  white-space: normal;
+  background: transparent;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font: inherit;
+  line-height: 1.45;
+}
+.da-list :is(td, th) {
+  border-block-start: 0;
+  background: transparent;
+  font-weight: 400;
+  text-align: start;
+  padding: 0 12px;
+  border-block-end: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--muted);
+  height: var(--line);
+}
+.da-list th {
+  color: var(--text);
+}
+.da-list thead th {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  height: max(var(--tool), 40px);
+  font-weight: 525;
+  background: var(--step);
+}
+.da-list thead th:first-child {
+  border-start-start-radius: calc(var(--corner) + 1px);
+}
+.da-list thead th:last-child {
+  border-start-end-radius: calc(var(--corner) + 1px);
+}
+.da-list thead button {
+  display: flex;
+  align-items: center;
+  text-align: start;
+  gap: 6px;
+  min-height: var(--tool);
+}
+.da-list thead :is([aria-sort], button:hover) {
+  color: var(--text);
+}
+.da-usage {
+  width: 19%;
+}
+.da-format {
+  width: 14%;
+}
+.da-size {
+  width: 15%;
+}
+.da-list :is(.da-mark, .da-end) {
+  width: calc(var(--tool) + 14px);
+  padding: 0;
+  text-align: center;
+}
+.da-mark label {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  min-height: var(--tool);
+}
+.da-mark input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--action);
+  cursor: pointer;
+  position: relative;
+}
+.da-list tbody tr:hover {
+  background: var(--step);
+}
+.da-list tr.da-selected,
+.da-list tr.da-selected:hover {
+  background: var(--selected);
+}
+.da-selected .da-mark {
+  background: linear-gradient(to right, var(--action) 3px, transparent 3px);
+}
+.da-selected .da-mark:dir(rtl) {
+  background-image: linear-gradient(to left, var(--action) 3px, transparent 3px);
+}
+.da-list tbody th button {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: start;
+  padding: 4px 0;
+  min-height: var(--tool);
+  line-height: 1.45;
+}
+.da-list th:nth-child(2) {
+  padding-inline-start: 0;
+}
+.da-list tbody th button:hover .da-filename > span bdi {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.da-filename {
+  width: 100%;
+  text-align: start;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.da-filename > span {
+  font-size: 0.875rem;
+  font-weight: 550;
+  letter-spacing: -0.016em;
+}
+.da-filename small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.da-filename small span {
+  display: none;
+}
+.da-thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 34px;
+  background: var(--step);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.da-thumb[data-back="light"] {
+  background-color: #fff;
+}
+.da-thumb[data-back="dark"] {
+  background-color: var(--dion-identity-navy, #0f172a);
+  border-color: transparent;
+}
+.da-thumb img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  padding: 4px;
+}
+.da-end .da-square {
+  background: transparent;
+  border-color: transparent;
+}
+.da-pagination {
+  gap: 6px;
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.da-pagination span {
+  margin-inline-end: auto;
+}
+.da-empty {
+  text-align: center;
+  padding: 40px 16px;
+  border-block-end: 1px solid var(--border);
+}
+.da-empty h2 {
+  margin-block: 12px 4px;
+  font-size: 1.125rem;
+}
+.da-handoff {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  gap: 12px 24px;
+  justify-content: space-between;
+  margin-block-start: 12px;
+}
+.da-handoff :is(span, a) {
+  display: inline-flex;
+  min-height: var(--tool);
+  align-items: center;
+  gap: 8px;
+}
+.da-handoff a {
+  font-weight: 550;
+  color: var(--text);
+}
+.da-handoff a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.da-review {
+  line-height: 1.55;
+}
+.da-review .da-thumb {
+  width: 100%;
+  height: clamp(140px, 26vh, 280px);
+  border-radius: var(--corner);
+}
+.da-review img {
+  padding: 24px;
+  object-fit: contain;
+}
+.da-review:has(input:checked) .da-thumb {
+  background-image: repeating-conic-gradient(rgb(120 120 120 / 18%) 0 25%, transparent 25% 50%);
+  background-size: 20px 20px;
+}
+.da-surface {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tool);
+  cursor: pointer;
+}
+.da-review dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 10px 16px;
+  margin-block: 18px;
+}
+.da-review dt {
+  color: var(--muted);
+}
+.da-review dd {
+  min-width: 0;
+}
+.da-review code {
+  display: inline-block;
+  max-inline-size: min(32ch, 100%);
+  overflow-wrap: anywhere;
+  text-align: inherit;
+  font-variant-ligatures: none;
+}
+.da-filename bdi {
+  font-variant-ligatures: none;
+}
+.da-review .actions {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 16px;
+}
+@media (min-width: 1024px) and (pointer: fine) {
+  .dion-admin[data-density="dense"] {
+    --line: var(--dion-workspace-row-dense);
+  }
+  [data-density="dense"] .da-list tbody th button {
+    padding-block: 0;
+  }
+  [data-density="dense"] .da-list .da-filename small {
+    display: none;
+  }
+  [data-density="dense"] .da-thumb {
+    width: 36px;
+    height: 28px;
+  }
+}
+@media (max-width: 1023px), (any-pointer: coarse) {
+  :is(.dion-admin, .da-review, .app-study) {
+    --tool: var(--dion-workspace-touch);
+  }
+  .da-bar :is(input, select) {
+    min-height: var(--tool);
+    font-size: 1rem;
+  }
+  .da-bar [data-da="density"] {
+    display: none;
+  }
+}
+@container (max-width: 50rem) {
+  .da-usage {
+    display: none;
+  }
+  .da-size,
+  .da-format {
+    width: 18%;
+  }
+  .da-tabs {
+    gap: 6px 16px;
+  }
+}
+.da-bar .da-more {
+  display: none;
+}
+@container (max-width: 39rem) {
+  .da-bar .da-more {
+    display: inline-flex;
+  }
+  .da-more.has-filters,
+  .da-more[aria-expanded="true"] {
+    background: var(--selected);
+    box-shadow: inset 0 0 0 1px var(--text);
+  }
+  .da-more[aria-expanded="false"] ~ .da-select {
+    display: none;
+  }
+  .da-order {
+    display: inline-flex;
+  }
+  .da-format,
+  .da-size {
+    display: none;
+  }
+  .da-filename small span {
+    display: inline;
+  }
+  .da-filename small {
+    font-size: 0.8125rem;
+  }
+  .da-query {
+    flex-basis: calc(100% - var(--tool) - 8px);
+  }
+  .da-select {
+    flex: 1 1 8rem;
+  }
+  .da-bar {
+    margin-block: 16px 12px;
+  }
+  .da-tabs {
+    gap: 4px 6px;
+    justify-content: space-between;
+  }
+  .da-tabs button {
+    font-size: 0.875rem;
+    padding: 4px 0;
+  }
+  .da-tabs button span {
+    display: none;
+  }
+  .da-bar [data-da="density"] {
+    display: none;
+  }
+  .da-list :is(.da-mark, .da-end) {
+    width: var(--tool);
+  }
+  .da-list :is(th, td) {
+    padding: 0;
+  }
+  .da-list tbody th button {
+    gap: 8px;
+    padding: 10px 0;
+  }
+  .da-thumb {
+    width: 36px;
+    height: 32px;
+  }
+  .da-heading {
+    margin-block-end: 16px;
+    gap: 12px;
+  }
+  .da-heading .da-primary {
+    width: 100%;
+  }
+  .da-review dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+@container (max-width: 21rem) {
+  .da-thumb {
+    width: 32px;
+    height: 28px;
+  }
+  .da-tabs button {
+    font-size: 0.8125rem;
+    gap: 4px;
+    padding-inline: 0;
+  }
+  .da-filename > span {
+    font-size: 0.8125rem;
+  }
+  .da-select select {
+    padding-inline: 8px 24px;
+  }
+  .da-select svg:first-child {
+    display: none;
+  }
+}
+@container (max-width: 16rem) {
+  .da-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .da-list .da-thumb {
+    display: none;
+  }
+  .da-review .da-thumb {
+    display: grid;
+  }
+  .da-heading button {
+    padding-inline: 6px;
+  }
+}
+@media (forced-colors: active) {
+  .da-thumb:not([data-back="auto"]) {
+    forced-color-adjust: none;
+  }
+  .da-selected .da-mark {
+    border-inline-start: 3px solid Highlight;
+  }
+  .da-tabs button[aria-pressed="true"],
+  .da-square[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .da-query,
+  .da-select,
+  .da-square,
+  .da-list :is(td, th) {
+    border-color: CanvasText;
+  }
+}
+/* Optional standalone entry in examples/admin.html */
+[data-asset-manager] {
+  background: var(--dion-color-canvas);
+  color: var(--dion-color-text);
+  line-height: 1.55;
+  --tool: var(--dion-workspace-tool);
+  --corner: var(--dion-workspace-radius);
+  --surface: var(--dion-color-surface);
+  --control: var(--dion-color-border-control);
+  --text: var(--dion-color-text);
+  --muted: var(--dion-color-text-muted);
+}
+[data-asset-manager] * {
+  box-sizing: border-box;
+}
+[data-asset-manager] :where(body, h1, h2, p, dd, input) {
+  margin: 0;
+}
+[data-asset-manager] :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+[data-asset-manager] :where(a) {
+  text-decoration: none;
+  color: inherit;
+}
+[data-asset-manager] :where(input, select) {
+  margin: 0;
+}
+[data-asset-manager] :where(.glyph) {
+  flex: none;
+  vertical-align: middle;
+}
+[data-asset-manager] main,
+#manager-tools > div,
+#manager-message {
+  width: min(100%, 1176px);
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 32px) max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+[data-asset-manager] h1:lang(en) {
+  letter-spacing: -0.04em;
+}
+[data-asset-manager] :focus-visible {
+  outline: 2px solid var(--dion-color-focus);
+  outline-offset: 2px;
+}
+[data-asset-manager] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#manager-tools {
+  background: var(--dion-color-surface);
+  border-block-end: 1px solid var(--dion-color-border);
+}
+#manager-tools :is(div, strong),
+#manager-dialog > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#manager-tools > div,
+#manager-dialog > div:first-child {
+  justify-content: space-between;
+  padding-block: 12px;
+}
+#manager-tools strong {
+  gap: 10px;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+}
+#manager-tools button {
+  border-radius: var(--corner);
+  min-width: 40px;
+  min-height: 40px;
+  padding-inline: 8px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+}
+#manager-tools [aria-pressed="true"],
+#manager-tools button:hover {
+  background: var(--dion-color-surface-selected);
+  color: var(--text);
+}
+#manager-tools [aria-pressed="true"] {
+  outline: 1px solid var(--text);
+  outline-offset: -1px;
+}
+#manager-dialog {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--dion-color-border);
+  border-radius: 12px;
+  width: min(34rem, calc(100% - 24px));
+  padding: 8px 20px 20px;
+}
+#manager-dialog::backdrop {
+  background: rgb(0 0 0 / 54%);
+}
+#manager-dialog h2 {
+  font-size: 1.25rem;
+}
+#manager-dialog .da-review .actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#manager-dialog [role="status"]:not(:empty) {
+  margin-block-start: 12px;
+}
+#manager-message:empty {
+  display: none;
+}
+@media (any-pointer: coarse), (max-width: 1023px) {
+  [data-asset-manager] {
+    --tool: var(--dion-workspace-touch);
+  }
+  #manager-tools button {
+    min-width: var(--tool);
+    min-height: var(--tool);
+  }
+  #manager-tools [role="group"] {
+    gap: 2px;
+  }
+}
+
+@media screen and (forced-colors: none) {
+  @scope ([data-dion][data-theme="colorful"]) to ([data-dion]) {
+    .da-tabs button[aria-pressed="true"] {
+      background-color: var(--dion-color-surface-hover);
+      color: var(--dion-color-action);
+    }
+    .da-tabs button[aria-pressed="true"] span {
+      color: var(--dion-color-action);
+    }
+    .da-list,
+    .da-list :is(td, th) {
+      border-color: var(--dion-card-border);
+    }
+    .da-list thead th,
+    .da-list thead th[aria-sort] {
+      background-color: var(--dion-color-surface-subtle);
+      color: var(--dion-table-label);
+    }
+    .da-list tbody th {
+      color: var(--dion-identity-navy);
+    }
+    .da-list tbody td,
+    .da-list .da-filename small {
+      color: var(--dion-table-label);
+    }
+    .da-list tbody tr:not(.da-selected, :hover) {
+      background-color: var(--dion-color-surface);
+    }
+    .da-list tbody tr:nth-child(even):not(.da-selected, :hover) {
+      background-color: var(--dion-color-surface-subtle);
+    }
+    .da-list tbody tr:hover:not(.da-selected) {
+      background-color: var(--dion-color-surface-hover);
+    }
+  }
+}

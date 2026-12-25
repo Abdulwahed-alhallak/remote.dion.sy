@@ -1,0 +1,826 @@
+[
+  {
+    "id": "overview",
+    "group": "navigation",
+    "ar": "نظرة عامة",
+    "en": "Overview",
+    "d": "M3 5a2 2 0 0 1 2-2h4v8H3ZM15 3h4a2 2 0 0 1 2 2v3h-6ZM3 15h6v6H5a2 2 0 0 1-2-2ZM15 12h6v7a2 2 0 0 1-2 2h-4Z",
+    "mirror": false
+  },
+  {
+    "id": "home",
+    "group": "navigation",
+    "ar": "الرئيسية",
+    "en": "Home",
+    "d": "M3 10.5 12 3l9 7.5V19a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z",
+    "mirror": false
+  },
+  {
+    "id": "menu",
+    "group": "navigation",
+    "ar": "القائمة",
+    "en": "Menu",
+    "d": "M3 5.5h18M3 12h14M3 18.5h18",
+    "mirror": true
+  },
+  {
+    "id": "search",
+    "group": "navigation",
+    "ar": "بحث",
+    "en": "Search",
+    "d": "M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15.5 15.5 21 21",
+    "mirror": false
+  },
+  {
+    "id": "back",
+    "group": "navigation",
+    "ar": "رجوع",
+    "en": "Back",
+    "d": "M20 12H4m7-7-7 7 7 7",
+    "mirror": true
+  },
+  {
+    "id": "next",
+    "group": "navigation",
+    "ar": "التالي",
+    "en": "Next",
+    "d": "M4 12h16m-7-7 7 7-7 7",
+    "mirror": true
+  },
+  {
+    "id": "chevron",
+    "group": "navigation",
+    "ar": "انتقال",
+    "en": "Chevron",
+    "d": "m9 5 7 7-7 7",
+    "mirror": true
+  },
+  {
+    "id": "chevron-down",
+    "group": "navigation",
+    "ar": "توسيع القائمة",
+    "en": "Expand menu",
+    "d": "m5 9 7 7 7-7",
+    "mirror": false
+  },
+  {
+    "id": "close",
+    "group": "navigation",
+    "ar": "إغلاق",
+    "en": "Close",
+    "d": "M5 5l14 14M19 5 5 19",
+    "mirror": false
+  },
+  {
+    "id": "external",
+    "group": "navigation",
+    "ar": "رابط خارجي",
+    "en": "External link",
+    "d": "M10 5H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-4M13 3h8v8M21 3 10 14",
+    "mirror": true
+  },
+  {
+    "id": "panel",
+    "group": "navigation",
+    "ar": "الشريط الجانبي",
+    "en": "Sidebar",
+    "d": "M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM9 4v16",
+    "mirror": true
+  },
+  {
+    "id": "book",
+    "group": "navigation",
+    "ar": "الدليل",
+    "en": "Guide",
+    "d": "M12 6C9 4 5 4 2.5 5v14c3-1 6-1 9.5 1 3.5-2 6.5-2 9.5-1V5C19 4 15 4 12 6Zm0 0v14",
+    "mirror": false
+  },
+  {
+    "id": "expand",
+    "group": "navigation",
+    "ar": "ملء الشاشة",
+    "en": "Full screen",
+    "d": "M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5",
+    "mirror": false
+  },
+  {
+    "id": "more",
+    "group": "navigation",
+    "ar": "المزيد",
+    "en": "More",
+    "d": "M5 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z",
+    "mirror": false
+  },
+  {
+    "id": "copy",
+    "group": "actions",
+    "ar": "نسخ",
+    "en": "Copy",
+    "d": "M11 8h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3ZM4 15a2.5 2.5 0 0 1-1-2V6a3 3 0 0 1 3-3h7a2.5 2.5 0 0 1 2 1",
+    "mirror": false
+  },
+  {
+    "id": "download",
+    "group": "actions",
+    "ar": "تنزيل",
+    "en": "Download",
+    "d": "M12 3v12m-5-5 5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3",
+    "mirror": false
+  },
+  {
+    "id": "upload",
+    "group": "actions",
+    "ar": "رفع",
+    "en": "Upload",
+    "d": "M12 16V3m-5 5 5-5 5 5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3",
+    "mirror": false
+  },
+  {
+    "id": "plus",
+    "group": "actions",
+    "ar": "إضافة",
+    "en": "Add",
+    "d": "M12 4v16M4 12h16",
+    "mirror": false
+  },
+  {
+    "id": "minus",
+    "group": "actions",
+    "ar": "طرح",
+    "en": "Subtract",
+    "d": "M4 12h16",
+    "mirror": false
+  },
+  {
+    "id": "edit",
+    "group": "actions",
+    "ar": "تعديل",
+    "en": "Edit",
+    "d": "M4 16 16.7 3.3a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L8 20l-5 1ZM14 6l4 4",
+    "mirror": false
+  },
+  {
+    "id": "trash",
+    "group": "actions",
+    "ar": "حذف",
+    "en": "Delete",
+    "d": "M3 6h18M9 6V3h6v3M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7",
+    "mirror": false
+  },
+  {
+    "id": "save",
+    "group": "actions",
+    "ar": "حفظ",
+    "en": "Save",
+    "d": "M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 3v6h7V3M7 21v-7h10v7",
+    "mirror": false
+  },
+  {
+    "id": "print",
+    "group": "actions",
+    "ar": "طباعة",
+    "en": "Print",
+    "d": "M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6Zm12-2h.5",
+    "mirror": false
+  },
+  {
+    "id": "reset",
+    "group": "actions",
+    "ar": "إعادة المحاولة",
+    "en": "Retry",
+    "d": "M4 10a8.3 8.3 0 1 1 .6 6M4 4v6h6",
+    "mirror": false
+  },
+  {
+    "id": "link",
+    "group": "actions",
+    "ar": "رابط",
+    "en": "Link",
+    "d": "M10 6l1.5-1.5A5.66 5.66 0 0 1 19.5 12L17 14.5m-10-5L4.5 12a5.66 5.66 0 0 0 8 8L15 17.5M8.5 15.5l7-7",
+    "mirror": false
+  },
+  {
+    "id": "filter",
+    "group": "actions",
+    "ar": "تصفية",
+    "en": "Filter",
+    "d": "M3 6h10m4 0h4M3 18h4m4 0h10M17 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM11 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
+    "mirror": false
+  },
+  {
+    "id": "play",
+    "group": "actions",
+    "ar": "تشغيل",
+    "en": "Play",
+    "d": "M6 4.5q0-2 1.8-1L21 12 7.8 20.5q-1.8 1-1.8-1Z",
+    "mirror": false
+  },
+  {
+    "id": "pause",
+    "group": "actions",
+    "ar": "إيقاف مؤقت",
+    "en": "Pause",
+    "d": "M8 4v16M16 4v16",
+    "mirror": false
+  },
+  {
+    "id": "pen",
+    "group": "design",
+    "ar": "الشعار",
+    "en": "Pen tool",
+    "d": "m4 4 14 4 2 7-5 5-7-2ZM4 4l7 7m3 1a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM13 21l8-8",
+    "mirror": false
+  },
+  {
+    "id": "palette",
+    "group": "design",
+    "ar": "الألوان",
+    "en": "Palette",
+    "d": "M12 3a9 9 0 0 0 0 18h1c2 0 2.7-2 1.8-3.5-.9-1.5-.3-3.5 1.7-3.5h2.1c1.6 0 2.4-1.4 2.4-3 0-4.2-4.3-8-9-8ZM7 12h.2M9 8.4h.2M13.2 7.1h.2m3 2.3h.2",
+    "mirror": false
+  },
+  {
+    "id": "type",
+    "group": "design",
+    "ar": "الخط",
+    "en": "Type",
+    "d": "M3 7V4h18v3M12 4v16M8 20h8",
+    "mirror": false
+  },
+  {
+    "id": "shapes",
+    "group": "design",
+    "ar": "أيقونات",
+    "en": "Icons",
+    "d": "M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm17 3.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM6.5 13 11 21H2ZM14 17.5h7m-3.5-3.5v7",
+    "mirror": false
+  },
+  {
+    "id": "pattern",
+    "group": "design",
+    "ar": "النقش",
+    "en": "Pattern",
+    "d": "M3 6v12M6.5 4v16M10 2v20M14 4v16M17.5 6v12M21 4v16",
+    "mirror": false
+  },
+  {
+    "id": "layout",
+    "group": "design",
+    "ar": "التخطيط",
+    "en": "Layout",
+    "d": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 9h18M11 9v12",
+    "mirror": false
+  },
+  {
+    "id": "layers",
+    "group": "design",
+    "ar": "المكوّنات",
+    "en": "Layers",
+    "d": "m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5",
+    "mirror": false
+  },
+  {
+    "id": "sun",
+    "group": "design",
+    "ar": "فاتح",
+    "en": "Light",
+    "d": "M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5",
+    "mirror": false
+  },
+  {
+    "id": "moon",
+    "group": "design",
+    "ar": "داكن",
+    "en": "Dark",
+    "d": "M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z",
+    "mirror": false
+  },
+  {
+    "id": "leaf",
+    "group": "design",
+    "ar": "طبيعي",
+    "en": "Natural",
+    "d": "M4 13C4 4 16 6 20 2c1 10-1 17-9 17a7 7 0 0 1-7-6Zm-1 8 12-11",
+    "mirror": false
+  },
+  {
+    "id": "image",
+    "group": "design",
+    "ar": "صورة",
+    "en": "Image",
+    "d": "M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM3 17l5-5 4 4 4-5 5 5M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z",
+    "mirror": false
+  },
+  {
+    "id": "contrast",
+    "group": "design",
+    "ar": "تباين",
+    "en": "Contrast",
+    "d": "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 3v18m3-16v14m3-12v10",
+    "mirror": false
+  },
+  {
+    "id": "motion",
+    "group": "design",
+    "ar": "الحركة",
+    "en": "Motion",
+    "d": "M2 8h6M3 12h4M2 16h6M22 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z",
+    "mirror": false
+  },
+  {
+    "id": "eye",
+    "group": "design",
+    "ar": "معاينة",
+    "en": "Preview",
+    "d": "M2 12Q12-4 22 12 12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+    "mirror": false
+  },
+  {
+    "id": "web",
+    "group": "platform",
+    "ar": "الويب",
+    "en": "Web",
+    "d": "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z",
+    "mirror": false
+  },
+  {
+    "id": "mobile",
+    "group": "platform",
+    "ar": "موبايل",
+    "en": "Mobile",
+    "d": "M8 2h8a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm3 17h2",
+    "mirror": false
+  },
+  {
+    "id": "desktop",
+    "group": "platform",
+    "ar": "سطح المكتب",
+    "en": "Desktop",
+    "d": "M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm7 14v3m-4 0h8M2 14h20",
+    "mirror": false
+  },
+  {
+    "id": "devices",
+    "group": "platform",
+    "ar": "المنصّات",
+    "en": "Devices",
+    "d": "M12 17H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v1M9 17v3M6 20h6m4-10h5a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z",
+    "mirror": false
+  },
+  {
+    "id": "keyboard",
+    "group": "platform",
+    "ar": "لوحة المفاتيح",
+    "en": "Keyboard",
+    "d": "M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm1 4h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8 15h8",
+    "mirror": false
+  },
+  {
+    "id": "code",
+    "group": "platform",
+    "ar": "شفرة",
+    "en": "Code",
+    "d": "m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
+    "mirror": false
+  },
+  {
+    "id": "package",
+    "group": "platform",
+    "ar": "الحزمة",
+    "en": "Package",
+    "d": "m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5",
+    "mirror": false
+  },
+  {
+    "id": "folder",
+    "group": "platform",
+    "ar": "مجلد",
+    "en": "Folder",
+    "d": "M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18",
+    "mirror": false
+  },
+  {
+    "id": "file",
+    "group": "platform",
+    "ar": "ملف",
+    "en": "File",
+    "d": "M5 4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2ZM14 2v6h5M9 13h6m-6 4h4",
+    "mirror": false
+  },
+  {
+    "id": "chat",
+    "group": "platform",
+    "ar": "محادثة",
+    "en": "Chat",
+    "d": "M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 3V7a3 3 0 0 1 3-3ZM7 9h10M7 13h6",
+    "mirror": true
+  },
+  {
+    "id": "user",
+    "group": "platform",
+    "ar": "مستخدم",
+    "en": "User",
+    "d": "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21c0-9 16-9 16 0",
+    "mirror": false
+  },
+  {
+    "id": "calendar",
+    "group": "platform",
+    "ar": "تقويم",
+    "en": "Calendar",
+    "d": "M6 5h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3ZM7 3v4m10-4v4M3 10h18M8 15h.2m4 0h.2",
+    "mirror": false
+  },
+  {
+    "id": "check",
+    "group": "status",
+    "ar": "تحديد",
+    "en": "Check",
+    "d": "m4 12 5 5L20 6",
+    "mirror": false
+  },
+  {
+    "id": "success",
+    "group": "status",
+    "ar": "نجاح",
+    "en": "Success",
+    "d": "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6",
+    "mirror": false
+  },
+  {
+    "id": "error",
+    "group": "status",
+    "ar": "خطأ",
+    "en": "Error",
+    "d": "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9l6 6m0-6-6 6",
+    "mirror": false
+  },
+  {
+    "id": "warning",
+    "group": "status",
+    "ar": "تحذير",
+    "en": "Warning",
+    "d": "M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v5m0 3v.1",
+    "mirror": false
+  },
+  {
+    "id": "info",
+    "group": "status",
+    "ar": "معلومة",
+    "en": "Information",
+    "d": "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5m0-9v.3",
+    "mirror": false
+  },
+  {
+    "id": "clock",
+    "group": "status",
+    "ar": "انتظار",
+    "en": "Waiting",
+    "d": "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3.5 2",
+    "mirror": false
+  },
+  {
+    "id": "loading",
+    "group": "status",
+    "ar": "تحميل",
+    "en": "Loading",
+    "d": "M21 12a9 9 0 1 1-9-9",
+    "mirror": false
+  },
+  {
+    "id": "lock",
+    "group": "status",
+    "ar": "قفل",
+    "en": "Lock",
+    "d": "M7 10V8a5 5 0 0 1 10 0v2M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM12 14v3",
+    "mirror": false
+  },
+  {
+    "id": "offline",
+    "group": "status",
+    "ar": "دون اتصال",
+    "en": "Offline",
+    "d": "M3 3l18 18M3 9q1.5-1.5 3.5-2.5M10 5q6-1 11 4M6 13q3-3 6-2.5M9.5 17q2.5-2.5 5 0M12 20h.1",
+    "mirror": false
+  },
+  {
+    "id": "alert",
+    "group": "status",
+    "ar": "تنبيهات",
+    "en": "Notifications",
+    "d": "M5 9a7 7 0 0 1 14 0v4l2 4H3l2-4ZM9 20q3 3 6 0",
+    "mirror": false
+  },
+  {
+    "id": "settings",
+    "group": "platform",
+    "ar": "الإعدادات",
+    "en": "Settings",
+    "d": "M10 3h4l.6 2.4 1.8 1 2.4-.7 2 3.5-1.8 1.7v2.2l1.8 1.7-2 3.5-2.4-.7-1.8 1-.6 2.4h-4l-.6-2.4-1.8-1-2.4.7-2-3.5L5 13.1v-2.2L3.2 9.2l2-3.5 2.4.7 1.8-1ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
+    "mirror": false
+  },
+  {
+    "id": "users",
+    "group": "platform",
+    "ar": "المستخدمون",
+    "en": "Users",
+    "d": "M12.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM2.5 20c0-7.5 13-7.5 13 0M16 4.7a3.6 3.6 0 0 1 0 6.7M17.5 15c2.6.7 4 2.2 4 5",
+    "mirror": false
+  },
+  {
+    "id": "shield",
+    "group": "platform",
+    "ar": "الحماية",
+    "en": "Protection",
+    "d": "M12 2.5c2.5 1.7 5.3 2.6 8 3v6.2c0 4.6-3.6 8-8 9.8-4.4-1.8-8-5.2-8-9.8V5.5c2.7-.4 5.5-1.3 8-3ZM8.5 11.8l2.4 2.4 4.8-5",
+    "mirror": false
+  },
+  {
+    "id": "activity",
+    "group": "status",
+    "ar": "النشاط",
+    "en": "Activity",
+    "d": "M2 12h4.5L10 4l4 16 3.5-8H22",
+    "mirror": false
+  },
+  {
+    "id": "chart",
+    "group": "platform",
+    "ar": "الإحصاءات",
+    "en": "Analytics",
+    "d": "M3 20.5h18M5.5 16v-6m6.5 6V3.5M18.5 16V7",
+    "mirror": false
+  },
+  {
+    "id": "history",
+    "group": "platform",
+    "ar": "السجل",
+    "en": "History",
+    "d": "M3.3 9A9 9 0 1 1 4 16M3 4v5h5m4-2v5l3.5 2",
+    "mirror": false
+  },
+  {
+    "id": "database",
+    "group": "platform",
+    "ar": "قاعدة البيانات",
+    "en": "Database",
+    "d": "M4 6a8 3.5 0 1 0 16 0A8 3.5 0 1 0 4 6Zm0 0v12a8 3.5 0 1 0 16 0V6M4 12a8 3.5 0 1 0 16 0",
+    "mirror": false
+  },
+  {
+    "id": "bell",
+    "group": "status",
+    "ar": "تنبيهات جديدة",
+    "en": "New alerts",
+    "d": "M12 3a6.5 6.5 0 0 0-6.5 6.5v3L3 17h18l-2.5-4.5V11M9 20q3 3 6 0M21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
+    "mirror": false
+  },
+  {
+    "id": "folder-open",
+    "group": "platform",
+    "ar": "مجلد مفتوح",
+    "en": "Open folder",
+    "d": "M3 18V6a2 2 0 0 1 2-2h5l3 3h5a2 2 0 0 1 2 2M3 18l2.4-6.2A2 2 0 0 1 7.3 10.5H22l-3.2 8.2a2 2 0 0 1-1.9 1.3H5a2 2 0 0 1-2-2Z",
+    "mirror": false
+  },
+  {
+    "id": "folder-plus",
+    "group": "actions",
+    "ar": "مجلد جديد",
+    "en": "New folder",
+    "d": "M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM9 13h6m-3-3v6",
+    "mirror": false
+  },
+  {
+    "id": "archive",
+    "group": "actions",
+    "ar": "أرشفة",
+    "en": "Archive",
+    "d": "M4.5 8H3V3.5h18V8H4.5v10a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5V8M9 12h6",
+    "mirror": false
+  },
+  {
+    "id": "tag",
+    "group": "platform",
+    "ar": "وسم",
+    "en": "Tag",
+    "d": "M3 5a2 2 0 0 1 2-2h6l9.5 9.5a1.5 1.5 0 0 1 0 2.1l-5.9 5.9a1.5 1.5 0 0 1-2.1 0L3 11ZM9 7.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z",
+    "mirror": false
+  },
+  {
+    "id": "star",
+    "group": "actions",
+    "ar": "المفضلة",
+    "en": "Favorites",
+    "d": "m12 2.5 3 6 6.5 1-4.7 4.6 1.1 6.6-5.9-3.1-5.9 3.1 1.1-6.6-4.7-4.6 6.5-1Z",
+    "mirror": false
+  },
+  {
+    "id": "pin",
+    "group": "actions",
+    "ar": "تثبيت",
+    "en": "Pin",
+    "d": "M9 3h6v6.5l3.5 3.5v2h-13v-2L9 9.5ZM7.5 3h9M12 15v6",
+    "mirror": false
+  },
+  {
+    "id": "share",
+    "group": "actions",
+    "ar": "مشاركة",
+    "en": "Share",
+    "d": "M8 12a2.75 2.75 0 1 1-5.5 0 2.75 2.75 0 1 1 5.5 0ZM21 5.5a2.75 2.75 0 1 1-5.5 0 2.75 2.75 0 1 1 5.5 0Zm0 13a2.75 2.75 0 1 1-5.5 0 2.75 2.75 0 1 1 5.5 0ZM7.7 10.8l8.1-4.1m-8.1 6.5 8.1 4.1",
+    "mirror": false
+  },
+  {
+    "id": "duplicate",
+    "group": "actions",
+    "ar": "إنشاء نسخة",
+    "en": "Duplicate",
+    "d": "M10 7h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM4 16H3V5a2 2 0 0 1 2-2h10M11.5 14h6m-3-3v6",
+    "mirror": false
+  },
+  {
+    "id": "sort",
+    "group": "actions",
+    "ar": "ترتيب",
+    "en": "Sort",
+    "d": "M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4",
+    "mirror": false
+  },
+  {
+    "id": "sort-ascending",
+    "group": "actions",
+    "ar": "ترتيب تصاعدي",
+    "en": "Sort ascending",
+    "d": "M6 20V4M2.5 7.5 6 4l3.5 3.5M13 6h2m-2 6h5m-5 6h8",
+    "mirror": false
+  },
+  {
+    "id": "sort-descending",
+    "group": "actions",
+    "ar": "ترتيب تنازلي",
+    "en": "Sort descending",
+    "d": "M6 4v16m-3.5-3.5L6 20l3.5-3.5M13 6h8m-8 6h5m-5 6h2",
+    "mirror": false
+  },
+  {
+    "id": "grid",
+    "group": "navigation",
+    "ar": "شبكة",
+    "en": "Grid",
+    "d": "M4.5 3h4A1.5 1.5 0 0 1 10 4.5v4A1.5 1.5 0 0 1 8.5 10h-4A1.5 1.5 0 0 1 3 8.5v-4A1.5 1.5 0 0 1 4.5 3Zm11 0h4A1.5 1.5 0 0 1 21 4.5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 14 8.5v-4A1.5 1.5 0 0 1 15.5 3Zm-11 11h4a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 8.5 21h-4A1.5 1.5 0 0 1 3 19.5v-4A1.5 1.5 0 0 1 4.5 14Zm11 0h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5Z",
+    "mirror": false
+  },
+  {
+    "id": "list",
+    "group": "navigation",
+    "ar": "قائمة",
+    "en": "List",
+    "d": "M3.5 5.5h1m4.5 0h12M3.5 12h1m4.5 0h12M3.5 18.5h1m4.5 0h12",
+    "mirror": true
+  },
+  {
+    "id": "table",
+    "group": "navigation",
+    "ar": "جدول",
+    "en": "Table",
+    "d": "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 9h18M3 14.5h18M9 9v11",
+    "mirror": false
+  },
+  {
+    "id": "columns",
+    "group": "navigation",
+    "ar": "الأعمدة",
+    "en": "Columns",
+    "d": "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 4v16m6-16v16",
+    "mirror": false
+  },
+  {
+    "id": "details",
+    "group": "navigation",
+    "ar": "التفاصيل",
+    "en": "Details",
+    "d": "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm7 0v16m3-11h3m-3 4h2",
+    "mirror": true
+  },
+  {
+    "id": "minimize",
+    "group": "platform",
+    "ar": "تصغير النافذة",
+    "en": "Minimize",
+    "d": "M4 15h16",
+    "mirror": false
+  },
+  {
+    "id": "maximize",
+    "group": "platform",
+    "ar": "تكبير النافذة",
+    "en": "Maximize",
+    "d": "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z",
+    "mirror": false
+  },
+  {
+    "id": "restore",
+    "group": "platform",
+    "ar": "استعادة الحجم",
+    "en": "Restore window",
+    "d": "M5 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM8 5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2",
+    "mirror": false
+  },
+  {
+    "id": "split",
+    "group": "platform",
+    "ar": "تقسيم النافذة",
+    "en": "Split view",
+    "d": "M5 4h4v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm10 0h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4Z",
+    "mirror": false
+  },
+  {
+    "id": "command",
+    "group": "platform",
+    "ar": "لوحة الأوامر",
+    "en": "Command palette",
+    "d": "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM7 9l3 3-3 3m6 0h4",
+    "mirror": false
+  },
+  {
+    "id": "refresh",
+    "group": "actions",
+    "ar": "تحديث",
+    "en": "Refresh",
+    "d": "M20 5v5h-5m5 0a8.3 8.3 0 0 0-15-3M4 19v-5h5m-5 0a8.3 8.3 0 0 0 15 3",
+    "mirror": false
+  },
+  {
+    "id": "undo",
+    "group": "actions",
+    "ar": "تراجع",
+    "en": "Undo",
+    "d": "M9 4 3.5 9.5 9 15M4 9.5h10a6 6 0 0 1 0 12h-2",
+    "mirror": true
+  },
+  {
+    "id": "redo",
+    "group": "actions",
+    "ar": "إعادة",
+    "en": "Redo",
+    "d": "M15 4l5.5 5.5L15 15m5-5.5H10a6 6 0 0 0 0 12h2",
+    "mirror": true
+  },
+  {
+    "id": "report",
+    "group": "platform",
+    "ar": "تقرير",
+    "en": "Report",
+    "d": "M3 3v18h18M8 16v-5m5 5V5m5 11V8",
+    "mirror": false
+  },
+  {
+    "id": "trend",
+    "group": "platform",
+    "ar": "اتجاه النمو",
+    "en": "Trend",
+    "d": "M3 18l7-7 4 4 7-9M15 6h6v6",
+    "mirror": false
+  },
+  {
+    "id": "transfer",
+    "group": "actions",
+    "ar": "تحويل",
+    "en": "Transfer",
+    "d": "M3 7h18l-4-4M21 17H3l4 4",
+    "mirror": true
+  },
+  {
+    "id": "percent",
+    "group": "platform",
+    "ar": "نسبة مئوية",
+    "en": "Percent",
+    "d": "M5 19 19 5M6.5 4a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5ZM17.5 15a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5Z",
+    "mirror": false
+  },
+  {
+    "id": "barcode",
+    "group": "platform",
+    "ar": "باركود",
+    "en": "Barcode",
+    "d": "M3 5v14M7 5v14M10 5v14M15 5v14M18 5v14M21 5v14",
+    "mirror": false
+  },
+  {
+    "id": "voucher",
+    "group": "platform",
+    "ar": "سند",
+    "en": "Voucher",
+    "d": "M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3.5-2-3.5 2-3.5-2-3.5 2ZM9 8h6M9 12h4",
+    "mirror": true
+  },
+  {
+    "id": "calculator",
+    "group": "platform",
+    "ar": "آلة حاسبة",
+    "en": "Calculator",
+    "d": "M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8.5 7.5h7M8.45 12h.1m3.4 0h.1m3.4 0h.1M8.45 16h.1m3.4 0h.1m3.4 0h.1",
+    "mirror": false
+  }
+]
