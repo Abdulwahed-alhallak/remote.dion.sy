@@ -46,7 +46,7 @@
       platLinux: "لينكس",
       platLinuxNote: "حزمة لينكس أصلية 64-بت",
       platMac: "ماك",
-      platMacNote: "أجهزة Apple Silicon وIntel",
+      platMacNote: "أجهزة ماك الحديثة",
       platWeb: "المتصفح",
       platWebNote: "وصول عبر الويب مباشرة",
       modesTitle: "أوضاع العمل",
@@ -255,11 +255,11 @@
     }
   }
 
-  async function probeServerHealth() {
+  async function probeServerHealth(retries = 1) {
     serverState = "checking";
     renderServerStatus();
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 3500);
+    const timer = window.setTimeout(() => controller.abort(), 8000);
     try {
       const res = await fetch("/api/health", {
         cache: "no-store",
@@ -274,6 +274,10 @@
       const data = await res.json();
       serverState = data && data.ok === true && data.service === "dion-remote" ? "online" : "offline";
     } catch {
+      if (retries > 0) {
+        window.clearTimeout(timer);
+        return probeServerHealth(retries - 1);
+      }
       serverState = "offline";
     } finally {
       window.clearTimeout(timer);
