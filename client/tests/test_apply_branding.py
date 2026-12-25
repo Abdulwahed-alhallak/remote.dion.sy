@@ -37,6 +37,11 @@ def build_minimal_rustdesk_fixture(base: Path) -> None:
 }
 pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
 pub const RS_PUB_KEY: &str = "UPSTREAM_PLACEHOLDER_KEY_VALUE_123456=";
+pub fn option2bool(option: &str, value: &str) -> bool {
+    if option.starts_with("allow-")
+        || option == keys::OPTION_DIRECT_SERVER
+    { value == "Y" } else { value != "N" }
+}
 """,
         encoding="utf-8",
     )
@@ -75,6 +80,18 @@ fn preserves_upstream_test_literal() {
       background: Color(0xFF24252B),
     ),
   );
+}
+bool option2bool(String option, String value) {
+  if (option.startsWith("allow-") ||
+      option == kOptionDirectServer ||
+      option == kOptionForceAlwaysRelay) { return value == "Y"; }
+  return value != "N";
+}
+String bool2option(String option, bool b) {
+  if (option.startsWith("allow-") ||
+      option == kOptionDirectServer ||
+      option == kOptionForceAlwaysRelay) { return b ? "Y" : ""; }
+  return b ? "Y" : "N";
 }
 """,
         encoding="utf-8",
@@ -224,3 +241,74 @@ def test_apply_branding_fails_loud_on_missing_anchor(tmp_path: Path):
             "DionTestEd25519PubKey1234567890ABCDEFGHIJK=",
             skip_icons=True,
         )
+
+
+def test_patch_smart_lan_is_complete_and_idempotent(tmp_path: Path):
+    (tmp_path / "libs/hbb_common/src").mkdir(parents=True)
+    (tmp_path / "flutter/lib/desktop/pages").mkdir(parents=True)
+    (tmp_path / "src").mkdir(parents=True)
+
+    (tmp_path / "libs/hbb_common/src/config.rs").write_text(
+        'pub fn option2bool(option: &str, value: &str) -> bool {\n'
+        '    if option.starts_with("allow-")\n'
+        '        || option == keys::OPTION_DIRECT_SERVER\n'
+        '    { value == "Y" } else { value != "N" }\n'
+        '}\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "flutter/lib/common.dart").write_text(
+        'bool option2bool(String option, String value) {\n'
+        '  if (option.startsWith("allow-") ||\n'
+        '      option == kOptionDirectServer ||\n'
+        '      option == kOptionForceAlwaysRelay) { return value == "Y"; }\n'
+        '  return value != "N";\n'
+        '}\n'
+        'String bool2option(String option, bool b) {\n'
+        '  if (option.startsWith("allow-") ||\n'
+        '      option == kOptionDirectServer ||\n'
+        '      option == kOptionForceAlwaysRelay) { return b ? "Y" : ""; }\n'
+        '  return b ? "Y" : "N";\n'
+        '}\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "flutter/lib/desktop/pages/connection_page.dart").write_text(
+        "  void initState() {\n    _allPeersLoader.init(setState);\n  }\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "src/lan.rs").write_text(
+        "pub(super) fn start_listening() -> ResultType<()> {\n"
+        "    let socket = std::net::UdpSocket::bind(addr)?;\n"
+        "    Ok(())\n"
+        "}\n"
+        "fn create_broadcast_sockets() -> Vec<UdpSocket> {\n    vec![]\n}\n"
+        "fn send_query() -> ResultType<Vec<UdpSocket>> {\n    Ok(vec![])\n}\n"
+        "fn wait_response() {\n"
+        "    if local_mac.is_empty() && p.mac.is_empty() || local_mac != p.mac {}\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "src/rendezvous_mediator.rs").write_text(
+        "        let server_cloned = server.clone();\n"
+        "        tokio::spawn(async move {\n"
+        "            direct_server(server_cloned).await;\n"
+        "        });\n"
+        "        let start_lan_listening = crate::platform::is_installed();\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "src/client.rs").write_text(
+        "                        signed_id_pk = rr.pk().into();\n"
+        '                            Err(e) if typ == "WebRTC" => {\n',
+        encoding="utf-8",
+    )
+
+    first = patch_mod.patch_smart_lan(tmp_path)
+    assert len(first) == 6
+    assert "dion-smart-lan: direct-server defaults true" in (tmp_path / "libs/hbb_common/src/config.rs").read_text(encoding="utf-8")
+    assert "pub async fn find_peer_lan_ip(" in (tmp_path / "src/lan.rs").read_text(encoding="utf-8")
+    assert "direct_lan_secure_server(" in (tmp_path / "src/rendezvous_mediator.rs").read_text(encoding="utf-8")
+    assert "create_tcp_connection(" in (tmp_path / "src/rendezvous_mediator.rs").read_text(encoding="utf-8")
+    assert 'typ == "WebRTC" || typ == "LAN"' in (tmp_path / "src/client.rs").read_text(encoding="utf-8")
+
+    # Idempotency check
+    second = patch_mod.patch_smart_lan(tmp_path)
+    assert second == []

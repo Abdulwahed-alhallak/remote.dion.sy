@@ -435,6 +435,440 @@ def write_agpl_notice(source_dir: Path, cfg: dict) -> list[str]:
     return ["NOTICE-DION-REMOTE.txt"]
 
 
+def patch_smart_lan(source_dir: Path) -> list[str]:
+    """Enable direct-server by default, subnet-directed LAN discovery, and E2EE LAN auto-routing."""
+    changed: list[str] = []
+
+    # 1. Default direct-server to enabled ("" -> true, explicit "N" still disables)
+    cfg_rs = source_dir / "libs" / "hbb_common" / "src" / "config.rs"
+    if cfg_rs.exists():
+        text = cfg_rs.read_text(encoding="utf-8")
+        orig = text
+        marker = "// dion-smart-lan: direct-server defaults true"
+        if marker not in text:
+            text, count = re.subn(
+                r'([ \t]*)\|\| option == keys::OPTION_DIRECT_SERVER\r?\n',
+                rf"\1{marker}\n",
+                text,
+                count=1,
+            )
+            if count != 1:
+                raise RuntimeError("Patch anchor not found for config.rs OPTION_DIRECT_SERVER default")
+        if text != orig:
+            cfg_rs.write_text(text, encoding="utf-8")
+            changed.append(str(cfg_rs.relative_to(source_dir)))
+
+    # 2. Keep Dart option2bool / bool2option in sync with config.rs
+    common_dart = source_dir / "flutter" / "lib" / "common.dart"
+    if common_dart.exists():
+        text = common_dart.read_text(encoding="utf-8")
+        orig = text
+        marker = "// dion-smart-lan: kOptionDirectServer defaults true"
+        if marker not in text:
+            text, n1 = re.subn(
+                r'([ \t]*)option == kOptionDirectServer \|\|\r?\n',
+                rf"\1{marker}\n",
+                text,
+                count=2,
+            )
+            if n1 != 2:
+                raise RuntimeError(f"Expected 2 kOptionDirectServer anchors in common.dart, found {n1}")
+        if text != orig:
+            common_dart.write_text(text, encoding="utf-8")
+            changed.append(str(common_dart.relative_to(source_dir)))
+
+    # 3. Trigger LAN discovery once when desktop connection page opens
+    conn_dart = source_dir / "flutter" / "lib" / "desktop" / "pages" / "connection_page.dart"
+    if conn_dart.exists():
+        text = conn_dart.read_text(encoding="utf-8")
+        orig = text
+        marker = "bind.mainDiscover(); // dion-smart-lan"
+        if marker not in text:
+            text, count = re.subn(
+                r"(_allPeersLoader\.init\(setState\);)",
+                rf"\1\n    {marker}",
+                text,
+                count=1,
+            )
+            if count != 1:
+                raise RuntimeError("Patch anchor not found for connection_page.dart auto-discover")
+        if text != orig:
+            conn_dart.write_text(text, encoding="utf-8")
+            changed.append(str(conn_dart.relative_to(source_dir)))
+
+    # 4. Upgrade src/lan.rs with subnet-directed broadcasts (skips VPN /32 & APIPA) + async find_peer_lan_ip
+    lan_rs = source_dir / "src" / "lan.rs"
+    if lan_rs.exists():
+        text = lan_rs.read_text(encoding="utf-8")
+        orig = text
+        marker = "pub async fn find_peer_lan_ip("
+        if marker not in text:
+            # Handle AddrInUse gracefully in start_listening so portable clients stay quiet alongside service
+            old_bind = "    let socket = std::net::UdpSocket::bind(addr)?;"
+            new_bind = """    let socket = match std::net::UdpSocket::bind(addr) {
+        Ok(s) => s,
+        Err(err) if err.kind() == std::io::ErrorKind::AddrInUse => {
+            log::debug!("lan discovery listener already bound on {}", addr);
+            return Ok(());
+        }
+        Err(err) => return Err(err.into()),
+    };"""
+            if old_bind not in text:
+                raise RuntimeError("Patch anchor not found for lan.rs start_listening bind")
+            text = text.replace(old_bind, new_bind, 1)
+
+            # Replace create_broadcast_sockets + send_query with subnet-directed broadcast logic
+            start_anchor = "fn create_broadcast_sockets() -> Vec<UdpSocket> {"
+            end_anchor = "fn wait_response("
+            if start_anchor not in text or end_anchor not in text:
+                raise RuntimeError("Patch anchor not found for lan.rs broadcast helpers")
+            s_idx = text.index(start_anchor)
+            e_idx = text.index(end_anchor)
+            new_block = """fn subnet_broadcast(addr: Ipv4Addr, netmask: Ipv4Addr) -> Option<Ipv4Addr> {
+    let mask = u32::from(netmask);
+    if mask == 0 || mask == u32::MAX {
+        return None;
+    }
+    if addr.is_loopback() || addr.is_unspecified() || addr.is_link_local() || addr.is_multicast() {
+        return None;
+    }
+    Some(Ipv4Addr::from((u32::from(addr) & mask) | !mask))
+}
+
+fn create_broadcast_targets() -> Vec<(UdpSocket, Vec<Ipv4Addr>)> {
+    let mut targets = Vec::new();
+    let mut seen_addrs = HashSet::new();
+    #[cfg(not(any(target_os = "ios")))]
+    for interface in default_net::get_interfaces() {
+        for ipv4 in &interface.ipv4 {
+            if let Some(bcast) = subnet_broadcast(ipv4.addr, ipv4.netmask) {
+                if seen_addrs.insert(ipv4.addr) {
+                    if let Ok(s) = UdpSocket::bind(SocketAddr::from((ipv4.addr, 0))) {
+                        if s.set_broadcast(true).is_ok() {
+                            let mut dests = vec![bcast];
+                            if bcast != Ipv4Addr::BROADCAST {
+                                dests.push(Ipv4Addr::BROADCAST);
+                            }
+                            targets.push((s, dests));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if targets.is_empty() {
+        if let Ok(s) = UdpSocket::bind(SocketAddr::from((Ipv4Addr::UNSPECIFIED, 0))) {
+            if s.set_broadcast(true).is_ok() {
+                targets.push((s, vec![Ipv4Addr::BROADCAST]));
+            }
+        }
+    }
+    targets
+}
+
+fn build_ping_packet() -> ResultType<Vec<u8>> {
+    let mut msg_out = Message::new();
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    let id = crate::ui_interface::get_id();
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    let id = Config::get_id();
+    let peer = PeerDiscovery {
+        cmd: "ping".to_owned(),
+        id,
+        ..Default::default()
+    };
+    msg_out.set_peer_discovery(peer);
+    Ok(msg_out.write_to_bytes()?)
+}
+
+fn send_query() -> ResultType<Vec<UdpSocket>> {
+    let targets = create_broadcast_targets();
+    if targets.is_empty() {
+        bail!("Found no bindable ipv4 addresses");
+    }
+    let out = build_ping_packet()?;
+    let port = get_broadcast_port();
+    let mut sockets = Vec::with_capacity(targets.len());
+    for (socket, dests) in targets {
+        for dest in dests {
+            allow_err!(socket.send_to(&out, SocketAddr::from((dest, port))));
+        }
+        sockets.push(socket);
+    }
+    log::info!("discover ping sent");
+    Ok(sockets)
+}
+
+struct DropAbort(Vec<tokio::task::JoinHandle<()>>);
+impl Drop for DropAbort {
+    fn drop(&mut self) {
+        for h in self.0.drain(..) {
+            h.abort();
+        }
+    }
+}
+
+pub async fn find_peer_lan_ip(target_id: &str, timeout_ms: u64) -> Option<String> {
+    if !config::option2bool(
+        "enable-lan-discovery",
+        &Config::get_option("enable-lan-discovery"),
+    ) {
+        return None;
+    }
+    if target_id.is_empty() || !crate::common::is_valid_untrusted_peer_id(target_id) {
+        return None;
+    }
+    let self_id = Config::get_id();
+    if target_id == self_id {
+        return None;
+    }
+    let targets = create_broadcast_targets();
+    if targets.is_empty() {
+        return None;
+    }
+    let out = build_ping_packet().ok()?;
+    let port = get_broadcast_port();
+    let mut cached_ips = Vec::new();
+    for peer in &config::LanPeers::load().peers {
+        if peer.id == target_id {
+            for ip_str in peer.ip_mac.keys() {
+                if let Ok(ip) = ip_str.parse::<Ipv4Addr>() {
+                    if !ip.is_loopback() && !ip.is_unspecified() && !ip.is_link_local() {
+                        cached_ips.push(ip);
+                    }
+                }
+            }
+        }
+    }
+
+    let (tx, mut rx) = unbounded_channel::<(String, PeerDiscovery)>();
+    let mut handles = Vec::new();
+    for (std_sock, dests) in targets {
+        if std_sock.set_nonblocking(true).is_err() {
+            continue;
+        }
+        let Ok(sock) = tokio::net::UdpSocket::from_std(std_sock) else {
+            continue;
+        };
+        for dest in dests {
+            let _ = sock.send_to(&out, SocketAddr::from((dest, port))).await;
+        }
+        for ip in &cached_ips {
+            let _ = sock.send_to(&out, SocketAddr::from((*ip, port))).await;
+        }
+        let tx_c = tx.clone();
+        let wanted = target_id.to_owned();
+        handles.push(tokio::spawn(async move {
+            let mut buf = [0u8; 2048];
+            loop {
+                let Ok((len, addr)) = sock.recv_from(&mut buf).await else {
+                    break;
+                };
+                if let Ok(msg_in) = Message::parse_from_bytes(&buf[..len]) {
+                    if let Some(rendezvous_message::Union::PeerDiscovery(p)) = msg_in.union {
+                        if p.cmd == "pong" && p.id == wanted {
+                            let _ = tx_c.send((addr.ip().to_string(), p));
+                            break;
+                        }
+                    }
+                }
+            }
+        }));
+    }
+    drop(tx);
+    let _guard = DropAbort(handles);
+
+    let found = tokio::time::timeout(
+        std::time::Duration::from_millis(timeout_ms),
+        rx.recv(),
+    )
+    .await
+    .ok()
+    .flatten()?;
+
+    let (ip_str, p) = found;
+    log::info!("LAN discovery matched peer {} at {}", target_id, ip_str);
+    let mut peers = config::LanPeers::load().peers;
+    let new_entry = config::DiscoveryPeer {
+        id: p.id,
+        ip_mac: HashMap::from([(ip_str.clone(), p.mac)]),
+        username: p.username,
+        hostname: p.hostname,
+        platform: p.platform,
+        online: true,
+    };
+    if let Some(pos) = peers.iter().position(|x| x.is_same_peer(&new_entry)) {
+        peers.remove(pos);
+    }
+    peers.insert(0, new_entry);
+    config::LanPeers::store(&peers);
+    Some(ip_str)
+}
+
+"""
+            text = text[:s_idx] + new_block + text[e_idx:]
+
+            # Also skip self by ID inside wait_response
+            old_self = 'if local_mac.is_empty() && p.mac.is_empty() || local_mac != p.mac {'
+            new_self = 'if p.id != Config::get_id() && (local_mac.is_empty() && p.mac.is_empty() || local_mac != p.mac) {'
+            if old_self not in text:
+                raise RuntimeError("Patch anchor not found for lan.rs self-filter")
+            text = text.replace(old_self, new_self, 1)
+
+        if text != orig:
+            lan_rs.write_text(text, encoding="utf-8")
+            changed.append(str(lan_rs.relative_to(source_dir)))
+
+    # 5. Start E2EE-authenticated LAN listener (RENDEZVOUS_PORT + 4 = 21120) and LAN responder on portable builds
+    rm_rs = source_dir / "src" / "rendezvous_mediator.rs"
+    if rm_rs.exists():
+        text = rm_rs.read_text(encoding="utf-8")
+        orig = text
+        marker = "direct_lan_secure_server("
+        if marker not in text:
+            old_spawn = """        let server_cloned = server.clone();
+        tokio::spawn(async move {
+            direct_server(server_cloned).await;
+        });"""
+            new_spawn = """        let server_cloned = server.clone();
+        let server_cloned_lan = server.clone();
+        tokio::spawn(async move {
+            direct_server(server_cloned).await;
+        });
+        tokio::spawn(async move {
+            direct_lan_secure_server(server_cloned_lan).await;
+        });"""
+            if old_spawn not in text:
+                raise RuntimeError("Patch anchor not found for rendezvous_mediator.rs direct_server spawn")
+            text = text.replace(old_spawn, new_spawn, 1)
+
+            old_flag = "let start_lan_listening = crate::platform::is_installed();"
+            new_flag = "let start_lan_listening = true; // dion-smart-lan: portable + installed responder"
+            if old_flag not in text:
+                raise RuntimeError("Patch anchor not found for rendezvous_mediator.rs start_lan_listening")
+            text = text.replace(old_flag, new_flag, 1)
+
+            lan_fn = """
+async fn direct_lan_secure_server(server: ServerPtr) {
+    let port = RENDEZVOUS_PORT + 4;
+    let mut listener = None;
+    loop {
+        let disabled = !option2bool(
+            OPTION_DIRECT_SERVER,
+            &Config::get_option(OPTION_DIRECT_SERVER),
+        ) || !option2bool(
+            "enable-lan-discovery",
+            &Config::get_option("enable-lan-discovery"),
+        ) || option2bool("stop-service", &Config::get_option("stop-service"));
+        if !disabled && listener.is_none() {
+            match hbb_common::tcp::listen_any(port as _).await {
+                Ok(l) => {
+                    listener = Some(l);
+                    log::info!(
+                        "Secure LAN direct server listening on: {:?}",
+                        listener.as_ref().map(|l| l.local_addr())
+                    );
+                }
+                Err(err) => {
+                    if err.to_string().to_lowercase().contains("in use") {
+                        log::debug!("Secure LAN direct port {} already in use", port);
+                    } else {
+                        log::warn!("Failed to start secure LAN direct server on {}: {}", port, err);
+                    }
+                    sleep(10.).await;
+                    continue;
+                }
+            }
+        }
+        if let Some(l) = listener.as_mut() {
+            if disabled {
+                log::info!("Exit secure LAN direct access listen");
+                listener = None;
+                continue;
+            }
+            if let Ok(Ok((stream, addr))) = hbb_common::timeout(1000, l.accept()).await {
+                stream.set_nodelay(true).ok();
+                log::info!("secure LAN direct access from {}", addr);
+                let local_addr = stream
+                    .local_addr()
+                    .unwrap_or(Config::get_any_listen_addr(true));
+                let server = server.clone();
+                tokio::spawn(async move {
+                    allow_err!(
+                        crate::server::create_tcp_connection(
+                            server,
+                            hbb_common::Stream::from(stream, local_addr),
+                            addr,
+                            true,
+                            ConnectionMeta::default(),
+                        )
+                        .await
+                    );
+                });
+            }
+        } else {
+            sleep(1.).await;
+        }
+    }
+}
+"""
+            text = text + lan_fn
+
+        if text != orig:
+            rm_rs.write_text(text, encoding="utf-8")
+            changed.append(str(rm_rs.relative_to(source_dir)))
+
+    # 6. Race E2EE-verified LAN direct connection (21120) against relay when punch falls back
+    client_rs = source_dir / "src" / "client.rs"
+    if client_rs.exists():
+        text = client_rs.read_text(encoding="utf-8")
+        orig = text
+        marker = "crate::lan::find_peer_lan_ip("
+        if marker not in text:
+            old_pk = "                        signed_id_pk = rr.pk().into();"
+            new_pk = """                        signed_id_pk = rr.pk().into();
+                        if !interface.is_force_relay() && !signed_id_pk.is_empty() {
+                            let peer_lan = peer.clone();
+                            let lan_port = (RENDEZVOUS_PORT + 4) as u16;
+                            connect_futures.push(
+                                async move {
+                                    let lan_ip = crate::lan::find_peer_lan_ip(&peer_lan, 450)
+                                        .await
+                                        .ok_or_else(|| anyhow!("peer not discovered on LAN"))?;
+                                    let target = format!("{}:{}", lan_ip, lan_port);
+                                    log::info!(
+                                        "Trying secure LAN direct connection to {} ({})",
+                                        peer_lan,
+                                        target
+                                    );
+                                    let conn = connect_tcp_local(
+                                        target,
+                                        None,
+                                        800,
+                                    )
+                                    .await?;
+                                    Ok((conn, None, "LAN", true))
+                                }
+                                .boxed(),
+                            );
+                        }"""
+            if old_pk not in text:
+                raise RuntimeError("Patch anchor not found for client.rs RelayResponse signed_id_pk")
+            text = text.replace(old_pk, new_pk, 1)
+
+            old_err = '                            Err(e) if typ == "WebRTC" => {'
+            new_err = '                            Err(e) if typ == "WebRTC" || typ == "LAN" => {'
+            if old_err not in text:
+                raise RuntimeError("Patch anchor not found for client.rs secure fallback match")
+            text = text.replace(old_err, new_err, 1)
+
+        if text != orig:
+            client_rs.write_text(text, encoding="utf-8")
+            changed.append(str(client_rs.relative_to(source_dir)))
+
+    return changed
+
+
 def apply_branding(
     source_dir: Path,
     config_path: Path,
@@ -459,6 +893,7 @@ def apply_branding(
     report["android"] = patch_android(source_dir, cfg)
     report["arabic"] = patch_arabic_strings(source_dir, cfg)
     report["ui_brand"] = patch_english_and_ui_links(source_dir, cfg)
+    report["smart_lan"] = patch_smart_lan(source_dir)
     report["icons"] = [] if skip_icons else copy_brand_icons(source_dir)
     report["notice"] = write_agpl_notice(source_dir, cfg)
     return report
