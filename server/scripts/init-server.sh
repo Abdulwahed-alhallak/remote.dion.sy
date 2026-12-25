@@ -35,7 +35,10 @@ if [ ! -s "$SERVER_DIR/data/server/id_ed25519.pub" ]; then
   exit 1
 fi
 
-docker compose up -d api caddy
+docker compose up -d api
+if [ "${1:-}" = "--with-caddy" ]; then
+  docker compose --profile standalone-tls up -d caddy
+fi
 
 PUB_KEY="$(tr -d '\r\n' < "$SERVER_DIR/data/server/id_ed25519.pub")"
 echo ""

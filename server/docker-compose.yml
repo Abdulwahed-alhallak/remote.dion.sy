@@ -83,6 +83,7 @@ services:
   caddy:
     image: caddy:2.8-alpine
     container_name: dion-remote-caddy
+    profiles: ["standalone-tls"]
     restart: unless-stopped
     environment:
       - DION_REMOTE_DOMAIN=${DION_REMOTE_DOMAIN:-remote.dion.sy}

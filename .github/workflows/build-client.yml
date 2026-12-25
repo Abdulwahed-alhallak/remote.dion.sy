@@ -27,6 +27,7 @@ env:
   RUST_VERSION: "1.75"
   FLUTTER_VERSION: "3.24.5"
   LLVM_VERSION: "15.0.6"
+  VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
 
 jobs:
   gate:
@@ -85,31 +86,38 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
+      - name: Get Flutter packages
+        working-directory: rustdesk-src/flutter
+        run: flutter pub get --enforce-lockfile
       - name: Setup vcpkg dependencies
-        uses: lukka/run-vcpkg@v11
+        uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2
         with:
-          vcpkgGitCommitId: "9e96707094801e565d187e592f2272f565f21365"
+          vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
           vcpkgDirectory: C:\vcpkg
-          vcpkgArguments: ""
-          runVcpkgInstall: false
+          doNotCache: false
+      - name: Install vcpkg manifest dependencies
+        shell: bash
+        working-directory: rustdesk-src
+        env:
+          VCPKG_DEFAULT_HOST_TRIPLET: x64-windows-static
+        run: |
+          "$VCPKG_ROOT/vcpkg" install --triplet x64-windows-static --x-install-root="$VCPKG_ROOT/installed"
       - name: Build Windows x64 Flutter client
         shell: pwsh
         working-directory: rustdesk-src
-        env:
-          VCPKG_ROOT: C:\vcpkg
         run: |
-          vcpkg install libvpx:x64-windows-static libyuv:x64-windows-static opus:x64-windows-static aom:x64-windows-static
           cargo install flutter_rust_bridge_codegen --version 1.80.1 --locked
-          python build.py --flutter --hwcodec
-      - name: Package artifacts & SHA-256
+          python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec
+      - name: Package portable bundle & SHA-256
         shell: pwsh
         run: |
           $tag = "${{ github.event.inputs.tag || github.ref_name }}"
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          $out = Get-ChildItem rustdesk-src -Include "*.exe","*.msi" -Recurse | Where-Object { $_.FullName -match "release|Release" -and $_.Name -notmatch "build|deps" }
-          foreach ($f in $out) {
-            Copy-Item $f.FullName "dist/DionRemote-$tag-$($f.Name)" -Force
+          $relDir = "rustdesk-src/flutter/build/windows/x64/runner/Release"
+          if (-not (Test-Path $relDir)) {
+            throw "Windows Release directory not found: $relDir"
           }
+          Compress-Archive -Path "$relDir/*" -DestinationPath "dist/DionRemote-$tag-windows-x64-portable.zip" -Force
           Get-ChildItem dist -File | ForEach-Object {
             "$((Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLower())  $($_.Name)"
           } | Set-Content dist/SHA256SUMS.txt
