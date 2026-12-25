@@ -80,6 +80,15 @@ fn preserves_upstream_test_literal() {
         encoding="utf-8",
     )
 
+    (base / "src" / "platform").mkdir(parents=True)
+    (base / "src" / "platform" / "windows.rs").write_text(
+        """fn get_default_install_path() -> String {
+    let pf = "C:\\\\Program Files".to_owned();
+    format!("{}\\\\{}", pf, crate::get_app_name())
+}
+""",
+        encoding="utf-8",
+    )
     (base / "flutter" / "windows" / "runner" / "Runner.rc").write_text(
         """VALUE "CompanyName", "Purslane Tech Pte. Ltd." "\\0"
 VALUE "FileDescription", "RustDesk Remote Desktop" "\\0"
@@ -177,6 +186,10 @@ def test_apply_branding_is_complete_and_idempotent(tmp_path: Path):
     assert '("About RustDesk", "حول دايون ريموت")' in ar_rs
     assert "خادم دايون ريموت" in ar_rs
     assert "RustDesk Pro" not in ar_rs
+
+    # Verify Windows install dir patched to DionOne\DionRemote
+    win_rs = (tmp_path / "src/platform/windows.rs").read_text(encoding="utf-8")
+    assert 'format!("{}\\\\DionOne\\\\DionRemote", pf)' in win_rs
 
     # Verify Dion icons and AGPL notice copied
     assert (tmp_path / "res/icon.ico").exists()

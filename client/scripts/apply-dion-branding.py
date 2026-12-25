@@ -168,6 +168,7 @@ def patch_flutter_theme(source_dir: Path, cfg: dict) -> list[str]:
 
 
 def patch_windows_runner(source_dir: Path, cfg: dict) -> list[str]:
+    changed: list[str] = []
     target = source_dir / "flutter" / "windows" / "runner" / "Runner.rc"
     if not target.exists():
         raise FileNotFoundError(f"Missing required file: {target}")
@@ -192,8 +193,27 @@ def patch_windows_runner(source_dir: Path, cfg: dict) -> list[str]:
 
     if text != original:
         target.write_text(text, encoding="utf-8")
-        return [str(target.relative_to(source_dir))]
-    return []
+        changed.append(str(target.relative_to(source_dir)))
+
+    win_rs = source_dir / "src" / "platform" / "windows.rs"
+    install_sub = cfg.get("windowsInstallDir", "DionOne\\DionRemote").replace("\\", "\\\\")
+    if win_rs.exists():
+        wtext = win_rs.read_text(encoding="utf-8")
+        worig = wtext
+        wrep = f'format!("{{}}\\\\{install_sub}", pf)'
+        wtext, count = re.subn(
+            r'format!\("\{\}\\\\{\}", pf, crate::get_app_name\(\)\)',
+            lambda _: wrep,
+            wtext,
+            count=1,
+        )
+        if count == 0 and wrep not in wtext:
+            raise RuntimeError("Patch anchor not found for windows.rs.get_default_install_path")
+        if wtext != worig:
+            win_rs.write_text(wtext, encoding="utf-8")
+            changed.append(str(win_rs.relative_to(source_dir)))
+
+    return changed
 
 
 def patch_android(source_dir: Path, cfg: dict) -> list[str]:

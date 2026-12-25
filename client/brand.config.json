@@ -5,6 +5,7 @@
   "org": "sy.dion",
   "company": "Dion Creative",
   "applicationId": "sy.dion.remote",
+  "windowsInstallDir": "DionOne\\DionRemote",
   "domain": "remote.dion.sy",
   "rendezvousServer": "remote.dion.sy",
   "relayServer": "remote.dion.sy:21117",
