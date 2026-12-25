@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $Root = Split-Path -Parent $PSScriptRoot
 $Csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-$ReleaseDir = 'C:\dr-build\rustdesk-src\flutter\build\windows\x64\runner\Release'
+$ReleaseDir = 'F:\Tools\dr-build\rustdesk-src\flutter\build\windows\x64\runner\Release'
 if (-not (Test-Path (Join-Path $ReleaseDir 'rustdesk.exe'))) {
   throw "Native build output missing: $ReleaseDir\rustdesk.exe"
 }
@@ -19,7 +19,7 @@ Move-Item -Path (Join-Path $Stage 'rustdesk.exe') -Destination (Join-Path $Stage
 
 # Include official Dion Remote icon and AGPL-3.0 notice
 Copy-Item (Join-Path $Root 'branding\icons\dion-remote.ico') (Join-Path $Stage 'dion-remote.ico') -Force
-Copy-Item 'C:\dr-build\rustdesk-src\NOTICE-DION-REMOTE.txt' (Join-Path $Stage 'NOTICE-DION-REMOTE.txt') -Force
+Copy-Item 'F:\Tools\dr-build\rustdesk-src\NOTICE-DION-REMOTE.txt' (Join-Path $Stage 'NOTICE-DION-REMOTE.txt') -Force
 
 $Dist = Join-Path $Root 'dist'
 New-Item -ItemType Directory -Force -Path $Dist | Out-Null

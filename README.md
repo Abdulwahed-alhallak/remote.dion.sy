@@ -47,6 +47,6 @@ npm run test:client
 
 ## أمان مهم
 
-- احتفظ بنسخة احتياطية آمنة من مفتاح توقيع Android (`C:\dr-build\keystore\dion-remote-release.jks` و`key.properties`) خارج المستودع.
+- احتفظ بنسخة احتياطية آمنة من مفتاح توقيع Android (`F:\Tools\dr-build\keystore\dion-remote-release.jks` و`key.properties`) خارج المستودع.
 - غيّر كلمة مرور لوحة الإدارة الأولية على `https://remote.dion.sy/_admin/`.
 - يخضع المشروع لمتطلبات `AGPL-3.0` الخاصة بـ RustDesk و`MIT` الخاصة بـ `rustdesk-api`.
