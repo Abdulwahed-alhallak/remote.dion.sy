@@ -1,40 +1,52 @@
 # Dion Remote — دايون ريموت
 
-منصة تحكم عن بُعد مفتوحة المصدر ومجانية بالكامل بهوية **دايون الإبداعية** (`branding.dion.sy` الإصدار `1.7.0`)، مبنية على:
+منصة تحكم عن بُعد مفتوحة المصدر ومجانية بالكامل بهوية **دايون الإبداعية** (`branding.dion.sy` الإصدار `1.7.0`)، تعمل على خادم خاص حي في `https://remote.dion.sy`:
 
 - [`rustdesk/rustdesk`](https://github.com/rustdesk/rustdesk) (`1.5.5` — `AGPL-3.0`)
 - [`rustdesk/rustdesk-server`](https://github.com/rustdesk/rustdesk-server) (`1.1.16` — `AGPL-3.0`)
 - [`lejianwen/rustdesk-api`](https://github.com/lejianwen/rustdesk-api) (`v2.7` — `MIT`)
 
-## مكونات المشروع
+## النسخ المنشورة حالياً (`https://remote.dion.sy/downloads/`)
 
-| المجلد | الوظيفة |
+| المنصة | الملف | المزايا الرئيسية |
+|---|---|---|
+| Windows مثبّت | `DionRemote-1.0.0-Setup.exe` | تثبيت في `C:\Program Files\DionOne\DionRemote` + خدمة نظام + LAN ذكي |
+| Windows محمول | `DionRemote-1.0.0-Portable.zip` | تشغيل فوري بلا تثبيت للدعم السريع |
+| Android تحكم | `DionRemote-1.0.0-android-controller.apk` | `arm64-v8a` بأقل الصلاحيات (بدون `BIND_ACCESSIBILITY_SERVICE`) للتحكم بالكمبيوترات |
+| Android كامل | `DionRemote-1.0.0-android.apk` | `arm64-v8a` تحكم بالاتجاهين بالهاتف (يتطلب `adb install` أو تعطيل فحص Play Protect مؤقتاً) |
+| Linux x64 | `DionRemote-1.0.0-linux-amd64.tar.gz` | حزمة أصلية مترجمة بهوية دايون وميزة LAN الذكي |
+| الويب | `https://remote.dion.sy/webclient/` | وصول فوري عبر المتصفح |
+
+> حزمة `macOS DMG` بانتظار البناء لأنها تتطلب جهاز macOS وXcode.
+
+## الشبكة والاكتشاف الذكي (LAN)
+
+- **المنافذ على الخادم (`remote.dion.sy`):** `21115/tcp`، `21116/tcp+udp`، `21117/tcp`، واحتياطي WebSocket عبر `wss://remote.dion.sy/ws/id` و`/ws/relay` (`443`).
+- **الاتصال المحلي الذكي على كل الأجهزة:**
+  - `direct-server` مفعل افتراضياً (`21118/tcp`) مع خيار إيقافه (`N`).
+  - اكتشاف UDP `21119` بالبث الموجّه للشبكة الفرعية وتجاهل أنفاق VPN `/32` وعناوين `169.254.x.x`.
+  - مستمع LAN مشفر `21120/tcp` يتحقق من `SignedId` ومفتاح السيرفر `RS_PUB_KEY` قبل تجاوز الوسيط (`relay`).
+
+## البنية والنسخ الاحتياطي
+
+| المسار | الوظيفة |
 |---|---|
-| `branding/` | أصول هوية دايون المعتمدة + أيقونات Dion Remote المولدة + نظام التصميم والخطوط |
-| `server/` | خادم الاستضافة الذاتية (`hbbs` + `hbbr` + `api` + Caddy/Nginx + سكربتات الإعداد والنسخ) |
-| `client/` | إعدادات التخصيص وسكربت تطبيق هوية دايون على RustDesk `1.5.5` + مولد الإعداد الفوري |
-| `portal/` | بوابة الويب `Remote.dion.sy` لتحميل التطبيقات وتوليد الإعداد وفحص الخادم |
-| `.github/workflows/` | بناء تلقائي لنسخ Windows EXE/MSI وAndroid APK وLinux DEB مع `SHA256SUMS.txt` |
-| `scripts/` | توليد الأيقونات وفحص عزل الهوية البصرية (`check-brand-isolation.mjs`) |
-| `docs/` | نتائج بحث GitHub ومقارنة المشاريع والرخص |
+| `branding/` | أصول هوية دايون المعتمدة + أيقونات Windows وAndroid التكيفية والدائرية والإشعارات |
+| `client/` | إعدادات التخصيص وسكربت الرقعة الموحد `apply-dion-branding.py` واختبارات `pytest` |
+| `windows/` | سكربت ومثبّت Windows الأصلي `DionRemoteNativeSetup.cs` |
+| `portal/` | بوابة الويب `remote.dion.sy` ومولّد الإعداد وسجل `manifest.json` |
+| `server/` | Docker Compose (`hbbs` + `hbbr` + `api`) وسكربت `backup-server.sh` (نسخ يومي `03:15` مع حفظ `14` يوماً) |
+| `scripts/` | توليد الأيقونات وفحص عزل الهوية البصرية `check-brand-isolation.mjs` |
 
-## البدء السريع
+## الفحوص المحلية
 
-1. **فحص الهوية والاختبارات محلياً**:
-   ```powershell
-   npm run check:brand
-   npm run test:client
-   npm run test:portal
-   ```
-2. **معاينة بوابة الويب محلياً**:
-   ```powershell
-   python -m http.server 8090 --directory portal
-   ```
-3. **تشغيل الخادم على VPS** (`Ubuntu 22.04/24.04` مع `remote.dion.sy`):
-   راجع [`server/README.ar.md`](server/README.ar.md).
-4. **بناء تطبيق Dion Remote بعلامة دايون الكاملة**:
-   ارفع المستودع العام على GitHub (`AGPL-3.0`) وأضف المتغير `DION_RS_PUB_KEY` ثم شغّل `Build Dion Remote Client` من GitHub Actions.
+```powershell
+npm run check:brand
+npm run test:client
+```
 
-## الرخصة والإفصاح
+## أمان مهم
 
-يخضع هذا المشروع لمتطلبات `AGPL-3.0` الخاصة بـ RustDesk و`MIT` الخاصة بـ `rustdesk-api`. عند توزيع ملفات ثنائية معدلة أو تشغيل خادم معدل للجمهور يجب إبقاء المصدر المعدل متاحاً للمستخدمين. `Dion Remote` مشروع مستقل مبني على البرمجيات مفتوحة المصدر المذكورة وليس إصداراً رسمياً من RustDesk.
+- احتفظ بنسخة احتياطية آمنة من مفتاح توقيع Android (`C:\dr-build\keystore\dion-remote-release.jks` و`key.properties`) خارج المستودع.
+- غيّر كلمة مرور لوحة الإدارة الأولية على `https://remote.dion.sy/_admin/`.
+- يخضع المشروع لمتطلبات `AGPL-3.0` الخاصة بـ RustDesk و`MIT` الخاصة بـ `rustdesk-api`.
