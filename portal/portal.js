@@ -41,8 +41,10 @@
       platWinPortableNote: "نسخة دايون الأصلية الكاملة",
       platWinZip: "ويندوز محمول",
       platWinZipNote: "تشغيل فوري بلا تثبيت",
-      platAndroid: "أندرويد",
-      platAndroidNote: "تطبيق دايون الأصلي للهاتف",
+      platAndroid: "أندرويد كامل",
+      platAndroidNote: "تحكم كامل بالاتجاهين",
+      platAndroidCtrl: "أندرويد تحكم",
+      platAndroidCtrlNote: "للتحكم بالكمبيوتر فقط",
       platLinux: "لينكس",
       platLinuxNote: "حزمة لينكس أصلية 64-بت",
       platMac: "ماك",
@@ -122,8 +124,10 @@
       platWinPortableNote: "Full native Dion build",
       platWinZip: "Windows Portable",
       platWinZipNote: "Run directly no install",
-      platAndroid: "Android APK",
-      platAndroidNote: "Native Dion arm64 APK",
+      platAndroid: "Android Full",
+      platAndroidNote: "Two-way phone control",
+      platAndroidCtrl: "Android Control",
+      platAndroidCtrlNote: "Control PCs least privilege",
       platLinux: "Linux x64",
       platLinuxNote: "Native Linux x64 bundle",
       platMac: "macOS DMG",
@@ -173,10 +177,10 @@
   const PLATFORM_SLOTS = [
     { id: "windows-x64-exe", titleKey: "platWinPortable", noteKey: "platWinPortableNote", icon: "desktop", badge: "EXE" },
     { id: "windows-x64-portable", titleKey: "platWinZip", noteKey: "platWinZipNote", icon: "download", badge: "ZIP" },
-    { id: "android-apk", titleKey: "platAndroid", noteKey: "platAndroidNote", icon: "mobile", badge: "APK" },
+    { id: "android-controller-apk", titleKey: "platAndroidCtrl", noteKey: "platAndroidCtrlNote", icon: "mobile", badge: "APK" },
+    { id: "android-apk", titleKey: "platAndroid", noteKey: "platAndroidNote", icon: "mobile", badge: "FULL" },
     { id: "linux-amd64-deb", titleKey: "platLinux", noteKey: "platLinuxNote", icon: "code", badge: "LINUX" },
     { id: "macos-dmg", titleKey: "platMac", noteKey: "platMacNote", icon: "devices", badge: "DMG" },
-    { id: "web-client", titleKey: "platWeb", noteKey: "platWebNote", icon: "web", badge: "WEB", href: "/webclient/" },
   ];
 
   let currentLang = "ar";

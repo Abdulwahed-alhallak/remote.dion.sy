@@ -2,7 +2,7 @@
   "product": "Dion Remote",
   "version": "1.0.0",
   "upstream": "rustdesk-1.5.5",
-  "updatedAt": "2026-12-25T22:14:06Z",
+  "updatedAt": "2026-12-25T22:17:00Z",
   "releases": [
     {
       "id": "windows-x64-exe",
@@ -19,11 +19,11 @@
       "url": "/downloads/DionRemote-1.0.0-Portable.zip"
     },
     {
-      "id": "linux-amd64-deb",
+      "id": "android-controller-apk",
       "version": "1.0.0",
-      "size": "20.8 MB",
-      "sha256": "acbe43e717ae5e91d29ed3429d654f44845e9479f4ef3c7e780f9c7230b60344",
-      "url": "/downloads/DionRemote-1.0.0-linux-amd64.tar.gz"
+      "size": "29.7 MB",
+      "sha256": "b95985c7e60c88f1290857b480aef5628bb4320edb890e3ce44302e13f956353",
+      "url": "/downloads/DionRemote-1.0.0-android-controller.apk"
     },
     {
       "id": "android-apk",
@@ -31,6 +31,13 @@
       "size": "29.7 MB",
       "sha256": "36c330eae23455e82e7a96b34365fee53fba760a08605be4c9fbafe2670a2b3d",
       "url": "/downloads/DionRemote-1.0.0-android.apk"
+    },
+    {
+      "id": "linux-amd64-deb",
+      "version": "1.0.0",
+      "size": "20.8 MB",
+      "sha256": "acbe43e717ae5e91d29ed3429d654f44845e9479f4ef3c7e780f9c7230b60344",
+      "url": "/downloads/DionRemote-1.0.0-linux-amd64.tar.gz"
     }
   ]
 }
