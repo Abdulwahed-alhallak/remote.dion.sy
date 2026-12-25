@@ -300,6 +300,51 @@ def patch_android(source_dir: Path, cfg: dict) -> list[str]:
     if mtext != morig:
         manifest.write_text(mtext, encoding="utf-8")
         changed.append(str(manifest.relative_to(source_dir)))
+
+    # Brand Android adaptive icon background, colors, strings, and floating/check drawables
+    res_dir = source_dir / "flutter" / "android" / "app" / "src" / "main" / "res"
+    if res_dir.exists():
+        xml_updates = {
+            "values/ic_launcher_background.xml": (
+                '<?xml version="1.0" encoding="utf-8"?>\n'
+                "<resources>\n"
+                '    <color name="ic_launcher_background">#0A0A0C</color>\n'
+                "</resources>\n"
+            ),
+            "values/colors.xml": (
+                '<?xml version="1.0" encoding="utf-8"?>\n'
+                "<resources>\n"
+                '    <color name="primary">#FF171717</color>\n'
+                "</resources>\n"
+            ),
+            "values/strings.xml": (
+                "<resources>\n"
+                f'    <string name="app_name">{app_name}</string>\n'
+                f'    <string name="accessibility_service_description">Allow other devices to control your phone using virtual touch, when {app_name} screen sharing is established</string>\n'
+                f'    <string name="foreground_service_special_use_subtype">Keeps the {app_name} remote desktop host available for authorized unattended connections and foreground notifications without starting screen capture before user approval.</string>\n'
+                "</resources>\n"
+            ),
+            "drawable/check_blue.xml": (
+                '<vector android:height="24dp" android:tint="#171717"\n'
+                '    android:viewportHeight="24" android:viewportWidth="24"\n'
+                '    android:width="24dp" xmlns:android="http://schemas.android.com/apk/res/android">\n'
+                '    <path android:fillColor="@android:color/white" android:pathData="M9,16.17L4.83,12l-1.42,1.41L9,19 21,7l-1.41,-1.41z"/>\n'
+                "</vector>\n"
+            ),
+            "drawable/floating_window.xml": (
+                '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="320dp" android:height="320dp" android:viewportWidth="32" android:viewportHeight="32">\n'
+                '    <path android:fillColor="#0A0A0C" android:strokeColor="#393939" android:strokeWidth="1" android:pathData="M16,0.5A15.5,15.5 0,1 1,15.999 0.5z"/>\n'
+                '    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="1.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M15,9.5H10a1.6,1.6 0,0 0,-1.6 1.6v6.8a1.6,1.6 0,0 0,1.6 1.6h10.4a1.6,1.6 0,0 0,1.6 -1.6v-2.4M15.2,19.5v2.4M12.4,21.9h5.6M18,11.1a2.5,2.5 0,0 1,2.5 2.5M18,8.6a5,5 0,0 1,5 5M18,13.6h0.1"/>\n'
+                "</vector>\n"
+            ),
+        }
+        for rel, content in xml_updates.items():
+            fp = res_dir / rel
+            if fp.exists():
+                cur = fp.read_text(encoding="utf-8")
+                if cur != content:
+                    fp.write_text(content, encoding="utf-8")
+                    changed.append(str(fp.relative_to(source_dir)))
     return changed
 
 
@@ -420,6 +465,17 @@ def copy_brand_icons(source_dir: Path) -> list[str]:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
         copied.append(dst_rel)
+
+    # Copy Android adaptive foreground, round, and monochrome notification icons
+    android_icons = ICONS_DIR / "android"
+    if android_icons.exists():
+        for src in sorted(android_icons.rglob("*.png")):
+            rel = src.relative_to(android_icons).as_posix()
+            dst_rel = f"flutter/android/app/src/main/res/{rel}"
+            dst = source_dir / dst_rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+            copied.append(dst_rel)
     return copied
 
 

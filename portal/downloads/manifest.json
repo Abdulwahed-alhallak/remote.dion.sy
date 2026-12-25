@@ -2,7 +2,7 @@
   "product": "Dion Remote",
   "version": "1.0.0",
   "upstream": "rustdesk-1.5.5",
-  "updatedAt": "2026-12-25T21:58:53Z",
+  "updatedAt": "2026-12-25T22:14:06Z",
   "releases": [
     {
       "id": "windows-x64-exe",
@@ -28,8 +28,8 @@
     {
       "id": "android-apk",
       "version": "1.0.0",
-      "size": "29.8 MB",
-      "sha256": "e9d4953f729ee70ed05d26b36465fadd9806a3000b07266ae4603dafee9d6ee5",
+      "size": "29.7 MB",
+      "sha256": "36c330eae23455e82e7a96b34365fee53fba760a08605be4c9fbafe2670a2b3d",
       "url": "/downloads/DionRemote-1.0.0-android.apk"
     }
   ]
