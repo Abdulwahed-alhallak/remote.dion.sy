@@ -386,7 +386,7 @@
 
   async function loadReleaseManifest() {
     try {
-      const res = await fetch("downloads/manifest.json?v=dion-remote-20261225", { cache: "no-store" });
+      const res = await fetch("downloads/manifest.json?v=dion-remote-20261226-2", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const contentType = res.headers.get("content-type") || "";
       if (!contentType.includes("json")) throw new Error("Non-JSON manifest");

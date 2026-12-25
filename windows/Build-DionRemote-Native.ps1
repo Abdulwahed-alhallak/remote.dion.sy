@@ -24,12 +24,15 @@ Copy-Item 'F:\Tools\dr-build\rustdesk-src\NOTICE-DION-REMOTE.txt' (Join-Path $St
 $Dist = Join-Path $Root 'dist'
 New-Item -ItemType Directory -Force -Path $Dist | Out-Null
 
-$BundleZip = Join-Path $Dist 'DionRemote-1.0.0-Portable.zip'
+$BrandCfg = Get-Content (Join-Path $Root 'client\brand.config.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$DionVersion = if ($BrandCfg.version) { $BrandCfg.version } else { '1.0.1' }
+
+$BundleZip = Join-Path $Dist "DionRemote-$DionVersion-Portable.zip"
 if (Test-Path $BundleZip) { Remove-Item -Force $BundleZip }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [System.IO.Compression.ZipFile]::CreateFromDirectory($Stage, $BundleZip, [System.IO.Compression.CompressionLevel]::Optimal, $false)
 
-$OutSetup = Join-Path $Dist 'DionRemote-1.0.0-Setup.exe'
+$OutSetup = Join-Path $Dist "DionRemote-$DionVersion-Setup.exe"
 $Ico = Join-Path $Root 'branding\icons\dion-remote.ico'
 $WordNavy = Join-Path $Root 'branding\brand\wordmark-navy.png'
 $WordWhite = Join-Path $Root 'branding\brand\wordmark-white.png'

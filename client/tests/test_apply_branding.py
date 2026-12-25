@@ -50,6 +50,15 @@ pub fn option2bool(option: &str, value: &str) -> bool {
         """fn get_api_server_(api: String, custom: String) -> String {
     "https://admin.rustdesk.com".to_owned()
 }
+pub fn check_software_update() {
+    if is_custom_client() {
+        return;
+    }
+}
+#[tokio::main(flavor = "current_thread")]
+pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
+    Ok(())
+}
 #[test]
 fn preserves_upstream_test_literal() {
     let u = "https://admin.rustdesk.com";
@@ -227,6 +236,7 @@ def test_apply_branding_is_complete_and_idempotent(tmp_path: Path):
     assert report2["windows"] == []
     assert report2["android"] == []
     assert report2["arabic"] == []
+    assert report2["updater"] == []
 
 
 def test_apply_branding_fails_loud_on_missing_anchor(tmp_path: Path):
@@ -312,3 +322,104 @@ def test_patch_smart_lan_is_complete_and_idempotent(tmp_path: Path):
     # Idempotency check
     second = patch_mod.patch_smart_lan(tmp_path)
     assert second == []
+
+
+def test_patch_self_hosted_updater_is_complete_and_idempotent(tmp_path: Path):
+    import json
+
+    (tmp_path / "flutter/lib/desktop/pages").mkdir(parents=True)
+    (tmp_path / "flutter/lib/mobile/pages").mkdir(parents=True)
+    (tmp_path / "src").mkdir(parents=True)
+
+    (tmp_path / "flutter/lib/desktop/pages/desktop_home_page.dart").write_text(
+        "import 'package:flutter/material.dart';\n"
+        "class _State {\n"
+        "  void initState() {\n"
+        "    WidgetsBinding.instance.addObserver(this);\n"
+        "  }\n"
+        "  void dispose() {\n"
+        "    WidgetsBinding.instance.removeObserver(this);\n"
+        "    super.dispose();\n"
+        "  }\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "flutter/lib/mobile/pages/home_page.dart").write_text(
+        "import 'package:flutter/material.dart';\n"
+        "class _Mob {\n"
+        "  void initState() {\n"
+        "    super.initState();\n"
+        "    initPages();\n"
+        "  }\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "flutter/lib/desktop/pages/desktop_setting_page.dart").write_text(
+        "import 'package:flutter/material.dart';\n"
+        "class _AboutState {\n"
+        "  Widget build() {\n"
+        "    return Column(children: [\n"
+        "              SelectionArea(\n"
+        "                  child: Text('${translate('Version')}: $version')\n"
+        "                      .marginSymmetric(vertical: 4.0)),\n"
+        "              Container(\n"
+        "                decoration: const BoxDecoration(color: Color(0xFF2c8cff)),\n"
+        "                child: const Text('old'),\n"
+        "              ).marginSymmetric(vertical: 4.0)\n"
+        "    ]);\n"
+        "  }\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "flutter/lib/mobile/pages/settings_page.dart").write_text(
+        "import 'package:flutter/material.dart';\n"
+        "class _MobSet {\n"
+        "  Widget build() {\n"
+        "    return Column(children: [\n"
+        "            SettingsTile(\n"
+        "                title: Text('${translate('Version')}: $version'),\n"
+        "            ),\n"
+        "            SettingsTile(\n"
+        "              title: Text(translate(\"Privacy Statement\")),\n"
+        "            ),\n"
+        "    ]);\n"
+        "  }\n"
+        "}\n"
+        "void showAbout() { Text('Version: $version'); }\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "src/common.rs").write_text(
+        "pub fn check_software_update() {\n"
+        "    if is_custom_client() {\n"
+        "        return;\n"
+        "    }\n"
+        "}\n"
+        '#[tokio::main(flavor = "current_thread")]\n'
+        "pub async fn do_check_software_update() -> hbb_common::ResultType<()> {\n"
+        "    Ok(())\n"
+        "}\n",
+        encoding="utf-8",
+    )
+
+    cfg = json.loads((ROOT / "client/brand.config.json").read_text(encoding="utf-8"))
+    first = patch_mod.patch_self_hosted_updater(tmp_path, cfg)
+    assert len(first) == 7
+
+    core = (tmp_path / "flutter/lib/dion_updater_core.dart").read_text(encoding="utf-8")
+    assert f"const String kDionVersion = '{cfg['version']}';" in core
+    assert f"const int kDionBuild = {cfg['build']};" in core
+    assert "__DION_VERSION__" not in core
+
+    desk_set = (tmp_path / "flutter/lib/desktop/pages/desktop_setting_page.dart").read_text(encoding="utf-8")
+    assert "DionUpdater.checkNow" in desk_set
+    assert "0xFF2c8cff" not in desk_set
+    assert "$app_ar" not in desk_set
+
+    common_rs = (tmp_path / "src/common.rs").read_text(encoding="utf-8")
+    assert "dion-self-hosted-update-check" in common_rs
+    assert "validate_dion_download_url" in common_rs
+    assert "parse_dion_manifest_update" in common_rs
+
+    second = patch_mod.patch_self_hosted_updater(tmp_path, cfg)
+    assert second == []
+

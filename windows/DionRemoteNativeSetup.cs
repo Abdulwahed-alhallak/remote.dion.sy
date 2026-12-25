@@ -13,8 +13,8 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Dion Creative")]
 [assembly: AssemblyProduct("Dion Remote")]
 [assembly: AssemblyCopyright("Dion Creative - based on RustDesk 1.5.5 (AGPL-3.0)")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 internal static class DionRemoteNativeSetup
 {

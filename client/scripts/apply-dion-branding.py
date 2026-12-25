@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_CONFIG = ROOT / "client" / "brand.config.json"
 ICONS_DIR = ROOT / "branding" / "icons"
 FLUTTER_DION_LIB = ROOT / "branding" / "design-system" / "lib" / "dion_design_system.dart"
+UPDATER_CORE_TEMPLATE = ROOT / "client" / "scripts" / "dion_updater_core.dart"
+UPDATER_TEMPLATE = ROOT / "client" / "scripts" / "dion_updater.dart"
 
 MOJIBAKE_RE = re.compile(r"\uFFFD|طھط|ط§ظ„|ط¹ظ„|ظ…ط")
 
@@ -1097,6 +1099,413 @@ async fn direct_lan_secure_server(server: ServerPtr) {
     return changed
 
 
+def patch_self_hosted_updater(source_dir: Path, cfg: dict) -> list[str]:
+    """Install Dion Remote self-hosted HTTPS + SHA-256 updater across Flutter & Linux inline."""
+    changed: list[str] = []
+    dion_version = str(cfg.get("version", "1.0.1")).strip()
+    dion_build = int(cfg.get("build", 2))
+    manifest_url = str(
+        cfg.get("manifestUrl", f"https://{cfg['domain']}/downloads/manifest.json")
+    ).strip()
+    app_display = cfg.get("appNameDisplay", cfg["appName"])
+    app_ar = cfg.get("appNameAr", app_display)
+    engine_ver = cfg["upstream"]["tag"]
+
+    if not re.fullmatch(r"\d+\.\d+\.\d+", dion_version):
+        raise ValueError(f"Invalid Dion version {dion_version!r}; expected X.Y.Z")
+    if dion_build < 1:
+        raise ValueError(f"Invalid Dion build number {dion_build!r}")
+    if not manifest_url.startswith("https://"):
+        raise ValueError(f"manifestUrl must use https://: {manifest_url!r}")
+
+    # 1. Copy pure-Dart updater core + Flutter updater widget
+    flutter_lib = source_dir / "flutter" / "lib"
+    if flutter_lib.exists():
+        if not UPDATER_CORE_TEMPLATE.exists() or not UPDATER_TEMPLATE.exists():
+            raise FileNotFoundError("Missing dion_updater_core.dart or dion_updater.dart template")
+
+        core_text = (
+            UPDATER_CORE_TEMPLATE.read_text(encoding="utf-8")
+            .replace("__DION_VERSION__", dion_version)
+            .replace("__DION_BUILD__", str(dion_build))
+            .replace("__DION_MANIFEST_URL__", manifest_url)
+        )
+        core_dst = flutter_lib / "dion_updater_core.dart"
+        if not core_dst.exists() or core_dst.read_text(encoding="utf-8") != core_text:
+            core_dst.write_text(core_text, encoding="utf-8")
+            changed.append(str(core_dst.relative_to(source_dir)))
+
+        ui_text = UPDATER_TEMPLATE.read_text(encoding="utf-8")
+        ui_dst = flutter_lib / "dion_updater.dart"
+        if not ui_dst.exists() or ui_dst.read_text(encoding="utf-8") != ui_text:
+            ui_dst.write_text(ui_text, encoding="utf-8")
+            changed.append(str(ui_dst.relative_to(source_dir)))
+
+    def ensure_import(text: str, imp_line: str) -> str:
+        if imp_line in text:
+            return text
+        lines = text.splitlines(keepends=True)
+        insert_at = 0
+        for idx, line in enumerate(lines):
+            if line.lstrip().startswith("import "):
+                insert_at = idx + 1
+        lines.insert(insert_at, imp_line + "\n")
+        return "".join(lines)
+
+    # 2. Hook desktop_home_page.dart initState/dispose
+    desk_home = source_dir / "flutter" / "lib" / "desktop" / "pages" / "desktop_home_page.dart"
+    if desk_home.exists():
+        text = desk_home.read_text(encoding="utf-8")
+        orig = text
+        text = ensure_import(text, "import 'package:flutter_hbb/dion_updater.dart';")
+        start_marker = "DionUpdater.start(() => context);"
+        if start_marker not in text:
+            anchor = "    WidgetsBinding.instance.addObserver(this);\r\n  }"
+            anchor_lf = "    WidgetsBinding.instance.addObserver(this);\n  }"
+            hook = (
+                "    WidgetsBinding.instance.addObserver(this);\n"
+                "    WidgetsBinding.instance.addPostFrameCallback((_) {\n"
+                f"      {start_marker}\n"
+                "    });\n"
+                "  }"
+            )
+            if anchor in text:
+                text = text.replace(anchor, hook, 1)
+            elif anchor_lf in text:
+                text = text.replace(anchor_lf, hook, 1)
+            else:
+                raise RuntimeError("Patch anchor not found for desktop_home_page.dart DionUpdater.start")
+        if "DionUpdater.stop();" not in text:
+            text, count = re.subn(
+                r"(WidgetsBinding\.instance\.removeObserver\(this\);\r?\n[ \t]*super\.dispose\(\);)",
+                r"DionUpdater.stop();\n    \1",
+                text,
+                count=1,
+            )
+            if count != 1:
+                raise RuntimeError("Patch anchor not found for desktop_home_page.dart DionUpdater.stop")
+        if text != orig:
+            desk_home.write_text(text, encoding="utf-8")
+            changed.append(str(desk_home.relative_to(source_dir)))
+
+    # 3. Hook mobile home_page.dart initState
+    mob_home = source_dir / "flutter" / "lib" / "mobile" / "pages" / "home_page.dart"
+    if mob_home.exists():
+        text = mob_home.read_text(encoding="utf-8")
+        orig = text
+        text = ensure_import(text, "import 'package:flutter_hbb/dion_updater.dart';")
+        start_marker = "DionUpdater.start(() => context);"
+        if start_marker not in text:
+            anchor_re = re.compile(r"(void initState\(\) \{\r?\n[ \t]*super\.initState\(\);\r?\n[ \t]*initPages\(\);)")
+            text, count = anchor_re.subn(
+                rf"\1\n    WidgetsBinding.instance.addPostFrameCallback((_) {{\n      {start_marker}\n    }});",
+                text,
+                count=1,
+            )
+            if count != 1:
+                raise RuntimeError("Patch anchor not found for mobile home_page.dart DionUpdater.start")
+        if text != orig:
+            mob_home.write_text(text, encoding="utf-8")
+            changed.append(str(mob_home.relative_to(source_dir)))
+
+    # 4. Brand desktop _About card + add manual "Check updates" button
+    desk_set = source_dir / "flutter" / "lib" / "desktop" / "pages" / "desktop_setting_page.dart"
+    if desk_set.exists():
+        text = desk_set.read_text(encoding="utf-8")
+        orig = text
+        text = ensure_import(text, "import 'package:flutter_hbb/dion_updater.dart';")
+        text = ensure_import(text, "import 'package:flutter_hbb/dion_updater_core.dart';")
+        marker = "// dion-about-updater"
+        if marker not in text:
+            pat = re.compile(
+                r"              SelectionArea\(\r?\n                  child: Text\('\$\{translate\('Version'\)\}: \$version'\)\r?\n                      \.marginSymmetric\(vertical: 4\.0\)\),"
+            )
+            rep = (
+                f"              {marker}\n"
+                f"              SelectionArea(\n"
+                f"                  child: Text('{app_display}: $kDionVersion')\n"
+                f"                      .marginSymmetric(vertical: 4.0)),\n"
+                f"              SelectionArea(\n"
+                f"                  child: Text('${{translate('Version')}}: $version')\n"
+                f"                      .marginSymmetric(vertical: 4.0)),\n"
+                f"              ElevatedButton.icon(\n"
+                f"                onPressed: () => DionUpdater.checkNow(context, manual: true),\n"
+                f"                icon: const Icon(Icons.system_update_alt_rounded, size: 16),\n"
+                f"                label: Text(\n"
+                f"                  bind.mainGetLocalOption(key: 'lang').toLowerCase().startsWith('ar')\n"
+                f"                      ? 'فحص التحديثات'\n"
+                f"                      : 'Check updates',\n"
+                f"                ),\n"
+                f"              ).marginSymmetric(vertical: 8.0),"
+            )
+            text, count = pat.subn(lambda _: rep, text, count=1)
+            if count != 1:
+                raise RuntimeError("Patch anchor not found for desktop_setting_page.dart _About version")
+
+            card_pat = re.compile(
+                r"              Container\(\r?\n                decoration: const BoxDecoration\(color: Color\(0xFF2c8cff\)\),"
+                r"[\s\S]*?              \)\.marginSymmetric\(vertical: 4\.0\)"
+            )
+            card_rep = (
+                f"              Container(\n"
+                f"                decoration: BoxDecoration(\n"
+                f"                  color: const Color(0xFF171717),\n"
+                f"                  borderRadius: BorderRadius.circular(10),\n"
+                f"                  border: Border.all(color: const Color(0xFF393939), width: 1),\n"
+                f"                ),\n"
+                f"                padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 14),\n"
+                f"                child: SelectionArea(\n"
+                f"                    child: Row(\n"
+                f"                  children: [\n"
+                f"                    Expanded(\n"
+                f"                      child: Column(\n"
+                f"                        crossAxisAlignment: CrossAxisAlignment.start,\n"
+                f"                        children: [\n"
+                f"                          Text(\n"
+                f"                            '{app_display} ({app_ar}) - {cfg['company']}\\nBased on RustDesk {engine_ver} (AGPL-3.0)',\n"
+                f"                            style: const TextStyle(color: Color(0xFFF5F5F5)),\n"
+                f"                          ),\n"
+                f"                          const SizedBox(height: 6),\n"
+                f"                          Text(\n"
+                f"                            'remote.dion.sy',\n"
+                f"                            style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFFD4D4D4)),\n"
+                f"                          ),\n"
+                f"                        ],\n"
+                f"                      ),\n"
+                f"                    ),\n"
+                f"                  ],\n"
+                f"                )),\n"
+                f"              ).marginSymmetric(vertical: 4.0)"
+            )
+            text, count = card_pat.subn(lambda _: card_rep, text, count=1)
+            if count != 1:
+                raise RuntimeError("Patch anchor not found for desktop_setting_page.dart _About card")
+        if text != orig:
+            desk_set.write_text(text, encoding="utf-8")
+            changed.append(str(desk_set.relative_to(source_dir)))
+
+    # 5. Add Dion Remote version + manual "Check updates" tile on mobile Settings About section
+    mob_set = source_dir / "flutter" / "lib" / "mobile" / "pages" / "settings_page.dart"
+    if mob_set.exists():
+        text = mob_set.read_text(encoding="utf-8")
+        orig = text
+        text = ensure_import(text, "import 'package:flutter_hbb/dion_updater.dart';")
+        text = ensure_import(text, "import 'package:flutter_hbb/dion_updater_core.dart';")
+        marker = "// dion-mobile-updater-tile"
+        if marker not in text:
+            pat = re.compile(
+                r"(                title: Text\('\$\{translate\('Version'\)\}: \$version'\),)"
+            )
+            text, count = pat.subn(
+                rf"                title: Text('{app_display}: $kDionVersion ($version)'),",
+                text,
+                count=1,
+            )
+            if count != 1:
+                raise RuntimeError("Patch anchor not found for mobile settings_page.dart Version tile")
+
+            tile_pat = re.compile(
+                r"(            SettingsTile\(\r?\n              title: Text\(translate\(\"Privacy Statement\"\)\),)"
+            )
+            tile_rep = (
+                f"            {marker}\n"
+                f"            SettingsTile(\n"
+                f"              title: Text(\n"
+                f"                bind.mainGetLocalOption(key: 'lang').toLowerCase().startsWith('ar')\n"
+                f"                    ? 'فحص التحديثات'\n"
+                f"                    : 'Check updates',\n"
+                f"              ),\n"
+                f"              onPressed: (ctx) => DionUpdater.checkNow(ctx, manual: true),\n"
+                f"              leading: Icon(Icons.system_update_alt_rounded),\n"
+                f"            ),\n"
+                r"\1"
+            )
+            text, count = tile_pat.subn(tile_rep, text, count=1)
+            if count != 1:
+                raise RuntimeError("Patch anchor not found for mobile settings_page.dart updater tile")
+
+            text = text.replace(
+                "Text('Version: $version'),",
+                f"Text('{app_display}: $kDionVersion ($version)'),",
+            )
+        if text != orig:
+            mob_set.write_text(text, encoding="utf-8")
+            changed.append(str(mob_set.relative_to(source_dir)))
+
+    # 6. Patch src/common.rs non-Flutter (Linux inline) self-hosted update check
+    common_rs = source_dir / "src" / "common.rs"
+    if common_rs.exists():
+        text = common_rs.read_text(encoding="utf-8")
+        orig = text
+        marker = "dion-self-hosted-update-check"
+        if marker not in text:
+            old_guard = """pub fn check_software_update() {
+    if is_custom_client() {
+        return;
+    }"""
+            new_guard = f"""pub fn check_software_update() {{
+    // {marker}
+    #[cfg(feature = "flutter")]
+    if is_custom_client() {{
+        return;
+    }}"""
+            old_guard_crlf = old_guard.replace("\n", "\r\n")
+            if old_guard in text:
+                text = text.replace(old_guard, new_guard, 1)
+            elif old_guard_crlf in text:
+                text = text.replace(old_guard_crlf, new_guard.replace("\n", "\r\n"), 1)
+            else:
+                raise RuntimeError("Patch anchor not found for common.rs check_software_update guard")
+
+            old_do = """#[tokio::main(flavor = "current_thread")]
+pub async fn do_check_software_update() -> hbb_common::ResultType<()> {"""
+            new_do = f"""#[cfg(not(feature = "flutter"))]
+fn validate_dion_download_url(raw: &str, domain: &str) -> ResultType<String> {{
+    let trimmed = raw.trim();
+    let candidate = if trimmed.starts_with("/downloads/") {{
+        format!("https://{{}}{{}}", domain, trimmed)
+    }} else {{
+        trimmed.to_owned()
+    }};
+    let url = url::Url::parse(&candidate)?;
+    if url.scheme() != "https" || url.host_str() != Some(domain) {{
+        bail!("Blocked untrusted update URL: {{}}", raw);
+    }}
+    if url_has_explicit_port(&candidate)
+        || url.port().is_some()
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.query().is_some()
+        || url.fragment().is_some()
+    {{
+        bail!("Update URL contains disallowed components: {{}}", raw);
+    }}
+    let path = url.path();
+    let Some(file_name) = path.strip_prefix("/downloads/") else {{
+        bail!("Update URL outside /downloads/: {{}}", raw);
+    }};
+    if file_name.is_empty()
+        || file_name.contains("..")
+        || file_name.contains('/')
+        || file_name.contains('\\\\')
+        || !file_name
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-'))
+    {{
+        bail!("Update URL filename rejected: {{}}", raw);
+    }}
+    Ok(url.to_string())
+}}
+
+#[cfg(not(feature = "flutter"))]
+fn parse_dion_manifest_update(bytes: Bytes) -> ResultType<Option<(String, String)>> {{
+    const DION_VERSION: &str = "{dion_version}";
+    const DION_BUILD: u64 = {dion_build};
+    const DION_DOMAIN: &str = "{cfg['domain']}";
+    let root: serde_json::Value = serde_json::from_slice(&bytes)?;
+    if root.get("product").and_then(|v| v.as_str()) != Some("Dion Remote") {{
+        bail!("Unexpected manifest product");
+    }}
+    let releases = root
+        .get("releases")
+        .and_then(|v| v.as_array())
+        .ok_or_else(|| anyhow!("Missing releases array"))?;
+    let Some(entry) = releases
+        .iter()
+        .find(|item| item.get("id").and_then(|v| v.as_str()) == Some("linux-amd64-deb"))
+    else {{
+        return Ok(None);
+    }};
+    let remote_ver = entry
+        .get("version")
+        .or_else(|| root.get("version"))
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .trim();
+    let remote_build = entry
+        .get("build")
+        .or_else(|| root.get("build"))
+        .and_then(|v| v.as_u64())
+        .unwrap_or(0);
+    let newer = if remote_build > 0 {{
+        remote_build > DION_BUILD
+            || (remote_build == DION_BUILD
+                && get_version_number(remote_ver) > get_version_number(DION_VERSION))
+    }} else {{
+        get_version_number(remote_ver) > get_version_number(DION_VERSION)
+    }};
+    if !newer {{
+        return Ok(None);
+    }}
+    let raw_url = entry
+        .get("url")
+        .and_then(|v| v.as_str())
+        .ok_or_else(|| anyhow!("Missing update URL"))?;
+    let safe_url = validate_dion_download_url(raw_url, DION_DOMAIN)?;
+    let sha = entry
+        .get("sha256")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .trim()
+        .to_ascii_lowercase();
+    if sha.len() != 64 || !sha.chars().all(|c| c.is_ascii_hexdigit()) {{
+        bail!("Invalid SHA-256 in update manifest");
+    }}
+    Ok(Some((safe_url, sha)))
+}}
+
+#[cfg(not(feature = "flutter"))]
+#[tokio::main(flavor = "current_thread")]
+pub async fn do_check_software_update() -> hbb_common::ResultType<()> {{
+    let url = "{manifest_url}".to_owned();
+    let proxy_conf = Config::get_socks();
+    let tls_url = get_url_for_tls(&url, &proxy_conf);
+    let tls_type = get_cached_tls_type(tls_url).unwrap_or(TlsType::Rustls);
+    let client = create_http_client_async(tls_type, false);
+    let resp = client.get(&url).send().await?;
+    if !resp.status().is_success() {{
+        clear_software_update_url();
+        bail!("Dion update manifest HTTP status: {{}}", resp.status());
+    }}
+    let bytes = resp.bytes().await?;
+    match parse_dion_manifest_update(bytes) {{
+        Ok(Some((update_url, sha256))) => {{
+            log::info!(
+                "Dion Remote update available: {{}} (sha256: {{}})",
+                update_url,
+                sha256
+            );
+            *SOFTWARE_UPDATE_URL.lock().unwrap() = update_url;
+            Ok(())
+        }}
+        Ok(None) => {{
+            clear_software_update_url();
+            Ok(())
+        }}
+        Err(err) => {{
+            clear_software_update_url();
+            Err(err)
+        }}
+    }}
+}}
+
+#[cfg(feature = "flutter")]
+#[tokio::main(flavor = "current_thread")]
+pub async fn do_check_software_update() -> hbb_common::ResultType<()> {{"""
+            old_do_crlf = old_do.replace("\n", "\r\n")
+            if old_do in text:
+                text = text.replace(old_do, new_do, 1)
+            elif old_do_crlf in text:
+                text = text.replace(old_do_crlf, new_do.replace("\n", "\r\n"), 1)
+            else:
+                raise RuntimeError("Patch anchor not found for common.rs do_check_software_update")
+        if text != orig:
+            common_rs.write_text(text, encoding="utf-8")
+            changed.append(str(common_rs.relative_to(source_dir)))
+
+    return changed
+
+
 def apply_branding(
     source_dir: Path,
     config_path: Path,
@@ -1122,6 +1531,7 @@ def apply_branding(
     report["arabic"] = patch_arabic_strings(source_dir, cfg)
     report["ui_brand"] = patch_english_and_ui_links(source_dir, cfg)
     report["smart_lan"] = patch_smart_lan(source_dir)
+    report["updater"] = patch_self_hosted_updater(source_dir, cfg)
     report["icons"] = [] if skip_icons else copy_brand_icons(source_dir)
     report["notice"] = write_agpl_notice(source_dir, cfg)
     return report
