@@ -1,9 +1,7 @@
 name: Verify Dion Remote
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   verify:

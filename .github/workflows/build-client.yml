@@ -15,9 +15,6 @@ on:
         description: "Self-hosted API URL"
         required: true
         default: "https://remote.dion.sy"
-  push:
-    tags:
-      - "v*"
 
 permissions:
   contents: write
