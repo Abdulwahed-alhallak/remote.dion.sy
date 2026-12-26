@@ -14,7 +14,7 @@ $ApkOut = Join-Path $FlutterDir 'build\app\outputs\flutter-apk\app-arm64-v8a-rel
 $Dist = Join-Path $Root 'dist'
 New-Item -ItemType Directory -Force -Path $Dist | Out-Null
 
-$env:PUB_CACHE = 'F:\PubCache'
+$env:PUB_CACHE = 'F:\Tools\cache\PubCache'
 $env:VCPKG_ROOT = 'F:\Tools\dr-build\vcpkg'
 $env:ANDROID_HOME = 'C:\Android\Sdk'
 $env:ANDROID_NDK_HOME = 'C:\Android\Sdk\ndk\28.2.13676358'

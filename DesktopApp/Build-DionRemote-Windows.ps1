@@ -23,7 +23,7 @@ $OutSetup = Join-Path $Dist 'DionRemote-1.0.0-Setup.exe'
 $Ico = Join-Path $Root 'branding\icons\dion-remote.ico'
 $WordNavy = Join-Path $Root 'branding\brand\wordmark-navy.png'
 $WordWhite = Join-Path $Root 'branding\brand\wordmark-white.png'
-$Src = Join-Path $Root 'windows\DionRemoteLauncher.cs'
+$Src = Join-Path $Root 'DesktopApp\DionRemoteLauncher.cs'
 
 & $Csc `
   /nologo `

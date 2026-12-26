@@ -1,12 +1,12 @@
-﻿{
+{
   "product": "Dion Remote",
-  "version": "1.0.1",
-  "build": 2,
+  "version": "1.0.2",
+  "build": 3,
   "mandatory": false,
   "upstream": "rustdesk-1.5.5",
-  "updatedAt": "2026-12-25T23:16:47Z",
-  "notesAr": "تحديث ذاتي موثّق وهوية موحّدة",
-  "notesEn": "Verified self-updater and unified branding",
+  "updatedAt": "2026-12-26T05:27:30Z",
+  "notesAr": "تخصيص إشعار أندرويد وهوية دايون كاملة",
+  "notesEn": "Branded Android service notification and channel",
   "releases": [
     {
       "id": "windows-x64-exe",
@@ -26,19 +26,27 @@
     },
     {
       "id": "android-controller-apk",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "1.0.2",
+      "build": 3,
       "size": "29.7 MB",
-      "sha256": "ed9eb473a87fcebe9bee69299214b6899ccf70eff6b96cd51a96b37ffbcf487e",
-      "url": "/downloads/DionRemote-1.0.1-android-controller.apk"
+      "sha256": "1bf5fcb7b0bd29406f716471a8950d33c947c2a33326055a33055b9fef0224a5",
+      "url": "/downloads/DionRemote-1.0.2-android-controller.apk"
     },
     {
       "id": "android-apk",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "1.0.2",
+      "build": 3,
       "size": "29.7 MB",
-      "sha256": "aba1469f2322cc34172316bcab423ebfce70d0ae5c70b4fffecd4a0581f33eba",
-      "url": "/downloads/DionRemote-1.0.1-android.apk"
+      "sha256": "a4c1a8adaedd849e8b136e342cf59b88b0edd0270577e117b3f6b08c7bbb65e9",
+      "url": "/downloads/DionRemote-1.0.2-android.apk"
+    },
+    {
+      "id": "android-adb-installer",
+      "version": "1.0.2",
+      "build": 3,
+      "size": "33.5 MB",
+      "sha256": "bc17373480c9681da6853287ea09385ab4336250a177a8d2950f54ed2de66bc1",
+      "url": "/downloads/DionRemote-1.0.2-android-adb-installer.zip"
     },
     {
       "id": "linux-amd64-deb",

@@ -30,8 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_CONFIG = ROOT / "client" / "brand.config.json"
 ICONS_DIR = ROOT / "branding" / "icons"
 FLUTTER_DION_LIB = ROOT / "branding" / "design-system" / "lib" / "dion_design_system.dart"
-UPDATER_CORE_TEMPLATE = ROOT / "client" / "scripts" / "dion_updater_core.dart"
-UPDATER_TEMPLATE = ROOT / "client" / "scripts" / "dion_updater.dart"
+UPDATER_CORE_TEMPLATE = ROOT / "client" / "scripts" / "templates" / "dion_updater_core.dart"
+UPDATER_TEMPLATE = ROOT / "client" / "scripts" / "templates" / "dion_updater.dart"
 
 MOJIBAKE_RE = re.compile(r"\uFFFD|طھط|ط§ظ„|ط¹ظ„|ظ…ط")
 
@@ -302,6 +302,54 @@ def patch_android(source_dir: Path, cfg: dict) -> list[str]:
     if mtext != morig:
         manifest.write_text(mtext, encoding="utf-8")
         changed.append(str(manifest.relative_to(source_dir)))
+
+    # Brand Android foreground notification title/channel and boot toast in Kotlin sources
+    kt_dir = source_dir / "flutter" / "android" / "app" / "src" / "main" / "kotlin" / "com" / "carriez" / "flutter_hbb"
+    main_service_kt = kt_dir / "MainService.kt"
+    if main_service_kt.exists():
+        mstext = main_service_kt.read_text(encoding="utf-8")
+        msorig = mstext
+        mstext, _ = replace_exact_or_already_done(
+            mstext,
+            r'const val DEFAULT_NOTIFY_TITLE = "(?:RustDesk|' + re.escape(app_name) + r')"',
+            f'const val DEFAULT_NOTIFY_TITLE = "{app_name}"',
+            f'const val DEFAULT_NOTIFY_TITLE = "{app_name}"',
+            "MainService.DEFAULT_NOTIFY_TITLE",
+        )
+        mstext, _ = replace_exact_or_already_done(
+            mstext,
+            r'val channelId = "RustDesk"\r?\n(\s*)val channelName = "RustDesk Service"',
+            (
+                'val channelId = "dion_remote_service"\n'
+                f'\\1val channelName = "{app_name} Service"\n'
+                '\\1notificationManager.deleteNotificationChannel("RustDesk")'
+            ),
+            'val channelId = "dion_remote_service"',
+            "MainService.notificationChannel",
+        )
+        mstext = mstext.replace(
+            'description = "RustDesk Service Channel"',
+            f'description = "{app_name} Service Channel"',
+        )
+        mstext = mstext.replace(
+            "channel.lightColor = Color.BLUE",
+            "channel.lightColor = Color.BLACK",
+        )
+        if mstext != msorig:
+            main_service_kt.write_text(mstext, encoding="utf-8")
+            changed.append(str(main_service_kt.relative_to(source_dir)))
+
+    boot_receiver_kt = kt_dir / "BootReceiver.kt"
+    if boot_receiver_kt.exists():
+        brtext = boot_receiver_kt.read_text(encoding="utf-8")
+        brorig = brtext
+        brtext = brtext.replace(
+            'Toast.makeText(context, "RustDesk is Open", Toast.LENGTH_LONG).show()',
+            f'Toast.makeText(context, "{app_name} is Open", Toast.LENGTH_LONG).show()',
+        )
+        if brtext != brorig:
+            boot_receiver_kt.write_text(brtext, encoding="utf-8")
+            changed.append(str(boot_receiver_kt.relative_to(source_dir)))
 
     # Brand Android adaptive icon background, colors, strings, and floating/check drawables
     res_dir = source_dir / "flutter" / "android" / "app" / "src" / "main" / "res"

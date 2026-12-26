@@ -503,6 +503,35 @@ html[dir="ltr"] .dr-hero-pattern {
   overflow-wrap: anywhere;
 }
 
+.dr-dl-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dr-dl-actions > .dr-btn {
+  width: 100%;
+}
+
+.dr-dl-companion {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--dion-color-border);
+}
+
+.dr-dl-companion > .dr-btn {
+  width: 100%;
+}
+
+.dr-dl-companion-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dion-color-text-muted);
+}
+
 /* Config Generator */
 [hidden] {
   display: none !important;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Playwright end-to-end visual, functional, RTL/LTR, and responsive QA for portal/."""
+"""Playwright end-to-end visual, functional, RTL/LTR, and responsive QA for WebApp/."""
 from __future__ import annotations
 
 import base64
@@ -8,16 +8,15 @@ import http.server
 import json
 import socketserver
 import sys
+import tempfile
 import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-PORTAL_DIR = ROOT / "portal"
-OUT_DIR = Path(
-    r"C:\Users\DION-SERVER\.gemini\antigravity\brain\f51ac6f7-d4a5-416d-b3a3-a65832a57b34\scratch\qa"
-)
+PORTAL_DIR = ROOT / "WebApp"
+OUT_DIR = Path(tempfile.gettempdir()) / "dion-remote-portal-qa"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -115,6 +114,18 @@ def run_qa() -> int:
                 if state_attr != "online":
                     errors.append(f"Expected online state when /api/health returns 200 ok, got {state_attr}")
 
+                # Verify Android Full card exposes both direct APK and companion ADB Installer ZIP
+                adb_link = page.locator('a[data-companion-id="android-adb-installer"]')
+                if adb_link.count() != 1 or not adb_link.is_visible():
+                    errors.append("Missing visible companion ADB installer link inside Android Full card")
+                else:
+                    adb_href = adb_link.get_attribute("href") or ""
+                    adb_txt = (adb_link.text_content() or "").strip()
+                    if not adb_href.endswith("-android-adb-installer.zip"):
+                        errors.append(f"Unexpected ADB bundle href: {adb_href}")
+                    if adb_txt != "مثبّت ADB":
+                        errors.append(f"Expected AR ADB button label 'مثبّت ADB', got {adb_txt!r}")
+
                 # Verify exact RustDesk 1.5.5 custom_server.rs test vector via portal JS encoder
                 official_vector = "0nI900VsFHZVBVdIlncwpHS4V0bOZ0dtVldrpVO4JHdCp0YV5WdzUGZzdnYRVjI6ISeltmIsISMuEjLx4SMiojI0N3boJye"
                 encoded = page.evaluate(
@@ -175,6 +186,9 @@ def run_qa() -> int:
                 fb_en = page.locator("#cfg-feedback").text_content() or ""
                 if fb_en != "Config token ready":
                     errors.append(f"Expected translated feedback in EN, got {fb_en!r}")
+                adb_txt_en = (page.locator('a[data-companion-id="android-adb-installer"]').text_content() or "").strip()
+                if adb_txt_en != "ADB Installer":
+                    errors.append(f"Expected EN ADB button label 'ADB Installer', got {adb_txt_en!r}")
                 page.click('[data-theme-set="light"]')
                 page.evaluate("() => window.scrollTo({top: 0, behavior: 'instant'})")
                 page.wait_for_timeout(150)

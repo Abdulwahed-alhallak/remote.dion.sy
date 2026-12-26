@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BRAND_DIR = ROOT / "branding" / "brand"
 OUT_DIR = ROOT / "branding" / "icons"
-PORTAL_ICON_DIR = ROOT / "portal" / "assets" / "icons"
+PORTAL_ICON_DIR = ROOT / "WebApp" / "assets" / "icons"
 
 SYMBOL_SVG = BRAND_DIR / "print" / "symbol-white.svg"
 BRAND_MANIFEST = BRAND_DIR / "manifest.json"
@@ -178,7 +178,7 @@ def main() -> int:
         OUT_DIR / "tray-icon.ico",
     )
 
-    # Mirror web icons into portal/assets/icons/
+    # Mirror web icons into WebApp/assets/icons/
     for name in [
         "dion-remote-icon.svg",
         "pwa-512x512.png",

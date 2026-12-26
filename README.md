@@ -10,11 +10,12 @@
 
 | المنصة | الملف | المزايا الرئيسية |
 |---|---|---|
-| Windows مثبّت | `DionRemote-1.0.0-Setup.exe` | تثبيت في `C:\Program Files\DionOne\DionRemote` + خدمة نظام + LAN ذكي |
-| Windows محمول | `DionRemote-1.0.0-Portable.zip` | تشغيل فوري بلا تثبيت للدعم السريع |
-| Android تحكم | `DionRemote-1.0.0-android-controller.apk` | `arm64-v8a` بأقل الصلاحيات (بدون `BIND_ACCESSIBILITY_SERVICE`) للتحكم بالكمبيوترات |
-| Android كامل | `DionRemote-1.0.0-android.apk` | `arm64-v8a` تحكم بالاتجاهين بالهاتف (يتطلب `adb install` أو تعطيل فحص Play Protect مؤقتاً) |
-| Linux x64 | `DionRemote-1.0.0-linux-amd64.tar.gz` | حزمة أصلية مترجمة بهوية دايون وميزة LAN الذكي |
+| Windows مثبّت | `DionRemote-1.0.1-Setup.exe` | تثبيت في `C:\Program Files\DionOne\DionRemote` + خدمة نظام + LAN ذكي + تحديث ذاتي |
+| Windows محمول | `DionRemote-1.0.1-Portable.zip` | تشغيل فوري بلا تثبيت للدعم السريع |
+| Android تحكم | `DionRemote-1.0.2-android-controller.apk` | `arm64-v8a` بأقل الصلاحيات (بدون `BIND_ACCESSIBILITY_SERVICE`) للتحكم بالكمبيوترات |
+| Android كامل | `DionRemote-1.0.2-android.apk` | `arm64-v8a` تحكم بالاتجاهين بالهاتف (إشعار باسم Dion Remote + تثبيت عبر ADB) |
+| Android مثبّت ADB | `DionRemote-1.0.2-android-adb-installer.zip` | حزمة ويندوز مدمجة (`adb` + `DionRemote-1.0.2-android.apk` + مثبّت بنقرة) |
+| Linux x64 | `DionRemote-1.0.1-linux-amd64.tar.gz` | حزمة أصلية مترجمة بهوية دايون وميزة LAN الذكي |
 | الويب | `https://remote.dion.sy/webclient/` | وصول فوري عبر المتصفح |
 
 > حزمة `macOS DMG` بانتظار البناء لأنها تتطلب جهاز macOS وXcode.
@@ -33,8 +34,8 @@
 |---|---|
 | `branding/` | أصول هوية دايون المعتمدة + أيقونات Windows وAndroid التكيفية والدائرية والإشعارات |
 | `client/` | إعدادات التخصيص وسكربت الرقعة الموحد `apply-dion-branding.py` واختبارات `pytest` |
-| `windows/` | سكربت ومثبّت Windows الأصلي `DionRemoteNativeSetup.cs` |
-| `portal/` | بوابة الويب `remote.dion.sy` ومولّد الإعداد وسجل `manifest.json` |
+| `DesktopApp/` | سكربت ومثبّت Windows الأصلي `DionRemoteNativeSetup.cs` |
+| `WebApp/` | بوابة الويب `remote.dion.sy` ومولّد الإعداد وسجل `manifest.json` |
 | `server/` | Docker Compose (`hbbs` + `hbbr` + `api`) وسكربت `backup-server.sh` (نسخ يومي `03:15` مع حفظ `14` يوماً) |
 | `scripts/` | توليد الأيقونات وفحص عزل الهوية البصرية `check-brand-isolation.mjs` |
 
@@ -50,3 +51,17 @@ npm run test:client
 - احتفظ بنسخة احتياطية آمنة من مفتاح توقيع Android (`F:\Tools\dr-build\keystore\dion-remote-release.jks` و`key.properties`) خارج المستودع.
 - غيّر كلمة مرور لوحة الإدارة الأولية على `https://remote.dion.sy/_admin/`.
 - يخضع المشروع لمتطلبات `AGPL-3.0` الخاصة بـ RustDesk و`MIT` الخاصة بـ `rustdesk-api`.
+
+
+<!-- LOCAL_PATHS_DION -->
+## خريطة التطوير المحلية
+
+جذر الفتح في Codex وAntigravity هو `F:\Apps\Remote.dion.sy`. المسارات التالية من هذا الجذر.
+
+- [`WebApp/index.html`](WebApp/index.html)
+- [`DesktopApp/DionRemoteLauncher.cs`](DesktopApp/DionRemoteLauncher.cs)
+- [`server`](server)
+- [`client`](client)
+
+الأدوات المحلية في `F:\Tools` والمهارات الشخصية المنقولة في `F:\Tools\Skills`. تبقى نقاط اكتشاف المحرر وقواعد المشروع في نطاقها الحالي.
+<!-- /LOCAL_PATHS_DION -->

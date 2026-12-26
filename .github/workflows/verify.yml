@@ -28,4 +28,4 @@ jobs:
           docker compose -f server/docker-compose.yml config -q
           rm -f server/.env
       - name: Check portal JS syntax
-        run: node --check portal/portal.js
+        run: node --check WebApp/portal.js

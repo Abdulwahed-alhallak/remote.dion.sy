@@ -37,6 +37,8 @@
       downloadsLoadError: "تعذر قراءة سجل النسخ",
       btnPending: "بانتظار البناء",
       btnDownload: "تحميل الآن",
+      btnAdbBundle: "مثبّت ADB",
+      adbBundleNote: "حزمة APK مع ADB",
       platWinPortable: "ويندوز مثبّت",
       platWinPortableNote: "نسخة دايون الأصلية الكاملة",
       platWinZip: "ويندوز محمول",
@@ -120,6 +122,8 @@
       downloadsLoadError: "Release manifest load failed",
       btnPending: "Build pending",
       btnDownload: "Download",
+      btnAdbBundle: "ADB Installer",
+      adbBundleNote: "Bundled APK with ADB",
       platWinPortable: "Windows Setup",
       platWinPortableNote: "Full native Dion build",
       platWinZip: "Windows Portable",
@@ -178,7 +182,16 @@
     { id: "windows-x64-exe", titleKey: "platWinPortable", noteKey: "platWinPortableNote", icon: "desktop", badge: "EXE" },
     { id: "windows-x64-portable", titleKey: "platWinZip", noteKey: "platWinZipNote", icon: "download", badge: "ZIP" },
     { id: "android-controller-apk", titleKey: "platAndroidCtrl", noteKey: "platAndroidCtrlNote", icon: "mobile", badge: "APK" },
-    { id: "android-apk", titleKey: "platAndroid", noteKey: "platAndroidNote", icon: "mobile", badge: "FULL" },
+    {
+      id: "android-apk",
+      companionId: "android-adb-installer",
+      companionBtnKey: "btnAdbBundle",
+      companionNoteKey: "adbBundleNote",
+      titleKey: "platAndroid",
+      noteKey: "platAndroidNote",
+      icon: "mobile",
+      badge: "FULL",
+    },
     { id: "linux-amd64-deb", titleKey: "platLinux", noteKey: "platLinuxNote", icon: "code", badge: "LINUX" },
     { id: "macos-dmg", titleKey: "platMac", noteKey: "platMacNote", icon: "devices", badge: "DMG" },
   ];
@@ -351,6 +364,9 @@
       card.appendChild(note);
 
       const rel = map.get(slot.id);
+      const actions = document.createElement("div");
+      actions.className = "dr-dl-actions";
+
       if (rel) {
         const metaLine = document.createElement("div");
         metaLine.className = "dr-dl-meta";
@@ -364,21 +380,63 @@
         link.href = rel.url;
         link.setAttribute("download", "");
         link.textContent = t("btnDownload");
-        card.appendChild(link);
+        actions.appendChild(link);
+
+        const comp = slot.companionId ? map.get(slot.companionId) : null;
+        if (comp) {
+          const compBox = document.createElement("div");
+          compBox.className = "dr-dl-companion";
+
+          const compLink = document.createElement("a");
+          compLink.className = "dr-btn dr-btn-secondary dr-btn-sm";
+          compLink.href = comp.url;
+          compLink.setAttribute("download", "");
+          compLink.setAttribute("data-companion-id", slot.companionId);
+
+          const compIcon = document.createElement("img");
+          compIcon.src = "assets/design-system/icons/download.svg";
+          compIcon.alt = "";
+          compIcon.width = 16;
+          compIcon.height = 16;
+
+          const compLabel = document.createElement("span");
+          compLabel.textContent = t(slot.companionBtnKey);
+          compLink.appendChild(compIcon);
+          compLink.appendChild(compLabel);
+          compBox.appendChild(compLink);
+
+          if (slot.companionNoteKey) {
+            const compNote = document.createElement("div");
+            compNote.className = "dr-dl-companion-note";
+            compNote.textContent = t(slot.companionNoteKey);
+            compBox.appendChild(compNote);
+          }
+
+          const compMeta = document.createElement("div");
+          compMeta.className = "dr-dl-meta";
+          compMeta.dir = "ltr";
+          const compHash = comp.sha256 ? `SHA256 ${String(comp.sha256).slice(0, 12)}...` : "";
+          compMeta.textContent = ["ZIP", comp.size, compHash].filter(Boolean).join(" · ");
+          compBox.appendChild(compMeta);
+
+          actions.appendChild(compBox);
+        }
       } else if (slot.href && serverState === "online") {
         const link = document.createElement("a");
         link.className = "dr-btn dr-btn-secondary dr-btn-sm";
         link.href = slot.href;
         link.textContent = t("openWeb");
-        card.appendChild(link);
+        actions.appendChild(link);
       } else {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "dr-btn dr-btn-ghost dr-btn-sm";
         btn.disabled = true;
         btn.textContent = t("btnPending");
-        card.appendChild(btn);
+        actions.appendChild(btn);
       }
+
+      card.appendChild(actions);
 
       grid.appendChild(card);
     }
@@ -386,7 +444,7 @@
 
   async function loadReleaseManifest() {
     try {
-      const res = await fetch("downloads/manifest.json?v=dion-remote-20261226-2", { cache: "no-store" });
+      const res = await fetch("downloads/manifest.json?v=dion-remote-20261226-4", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const contentType = res.headers.get("content-type") || "";
       if (!contentType.includes("json")) throw new Error("Non-JSON manifest");

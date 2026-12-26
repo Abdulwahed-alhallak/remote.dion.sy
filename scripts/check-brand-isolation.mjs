@@ -5,8 +5,8 @@
  *  1. Every Dion Creative asset matches its SHA-256 in branding/brand/manifest.json.
  *  2. Every generated Dion Remote icon matches branding/icons/dion-remote-manifest.json.
  *  3. Portal assets mirror authoritative hashes exactly (no stale/foreign icons).
- *  4. No foreign client/sister-brand identifiers leak into portal/, client/, server/.
- *  5. Zero emoji characters in portal/ UI source files.
+ *  4. No foreign client/sister-brand identifiers leak into WebApp/, client/, server/.
+ *  5. Zero emoji characters in WebApp/ UI source files.
  *  6. Font license files are preserved.
  *  7. Zero mojibake/replacement characters across source files.
  */
@@ -67,13 +67,13 @@ if (iconManifest) {
 
 // 3. Portal icon/brand mirrors match authoritative SHA-256
 const portalIconChecks = [
-  ["portal/assets/icons/dion-remote-icon.svg", "dion-remote-icon.svg"],
-  ["portal/assets/icons/pwa-512x512.png", "pwa-512x512.png"],
-  ["portal/assets/icons/pwa-192x192.png", "pwa-192x192.png"],
-  ["portal/assets/icons/apple-touch-icon.png", "apple-touch-icon.png"],
-  ["portal/assets/icons/icon-64.png", "icon-64.png"],
-  ["portal/assets/icons/icon-32.png", "icon-32.png"],
-  ["portal/assets/icons/favicon.png", "icon-64.png"],
+  ["WebApp/assets/icons/dion-remote-icon.svg", "dion-remote-icon.svg"],
+  ["WebApp/assets/icons/pwa-512x512.png", "pwa-512x512.png"],
+  ["WebApp/assets/icons/pwa-192x192.png", "pwa-192x192.png"],
+  ["WebApp/assets/icons/apple-touch-icon.png", "apple-touch-icon.png"],
+  ["WebApp/assets/icons/icon-64.png", "icon-64.png"],
+  ["WebApp/assets/icons/icon-32.png", "icon-32.png"],
+  ["WebApp/assets/icons/favicon.png", "icon-64.png"],
 ];
 for (const [portalRel, iconName] of portalIconChecks) {
   const full = path.join(ROOT, portalRel);
@@ -100,13 +100,13 @@ if (brandManifest) {
   ];
   for (const name of mirroredBrandFiles) {
     const srcAsset = brandManifest.assets.find((a) => a.file === name);
-    const full = path.join(ROOT, "portal", "assets", "brand", name);
+    const full = path.join(ROOT, "WebApp", "assets", "brand", name);
     if (!fs.existsSync(full)) {
-      errors.push(`Missing portal brand mirror: portal/assets/brand/${name}`);
+      errors.push(`Missing portal brand mirror: WebApp/assets/brand/${name}`);
       continue;
     }
     if (srcAsset && sha256(full) !== srcAsset.sha256.toLowerCase()) {
-      errors.push(`Portal brand hash drift: portal/assets/brand/${name}`);
+      errors.push(`Portal brand hash drift: WebApp/assets/brand/${name}`);
     }
   }
 }
@@ -116,9 +116,9 @@ for (const lic of [
   "branding/design-system/fonts/Cairo-OFL.txt",
   "branding/design-system/fonts/Inter-LICENSE.txt",
   "branding/design-system/fonts/Vazirmatn-OFL.txt",
-  "portal/assets/design-system/fonts/Cairo-OFL.txt",
-  "portal/assets/design-system/fonts/Inter-LICENSE.txt",
-  "portal/assets/design-system/fonts/Vazirmatn-OFL.txt",
+  "WebApp/assets/design-system/fonts/Cairo-OFL.txt",
+  "WebApp/assets/design-system/fonts/Inter-LICENSE.txt",
+  "WebApp/assets/design-system/fonts/Vazirmatn-OFL.txt",
 ]) {
   if (!fs.existsSync(path.join(ROOT, lic))) {
     errors.push(`Missing font license: ${lic}`);
@@ -169,19 +169,23 @@ function walk(dir) {
   return out;
 }
 
-for (const dir of ["portal", "client", "server", "docs", "scripts"]) {
+for (const dir of ["WebApp", "client", "server", "docs", "scripts"]) {
   const fullDir = path.join(ROOT, dir);
   if (!fs.existsSync(fullDir)) continue;
   for (const file of walk(fullDir)) {
     const ext = path.extname(file).toLowerCase();
     if (!textExts.has(ext)) continue;
     const rel = path.normalize(path.relative(ROOT, file));
-    const text = fs.readFileSync(file, "utf8");
+    const rawBuf = fs.readFileSync(file);
+    if (ext === ".json" && rawBuf.length >= 3 && rawBuf[0] === 0xef && rawBuf[1] === 0xbb && rawBuf[2] === 0xbf) {
+      errors.push(`Forbidden UTF-8 BOM in JSON file ${rel} (breaks strict JSON parsers like Dart jsonDecode)`);
+    }
+    const text = rawBuf.toString("utf8");
 
     if (mojibakeRe.test(text) && !skipContentCheck.has(rel)) {
       errors.push(`Corrupted text / mojibake detected in ${rel}`);
     }
-    if (dir === "portal" && emojiRe.test(text)) {
+    if (dir === "WebApp" && emojiRe.test(text)) {
       errors.push(`Forbidden emoji detected in portal file ${rel}`);
     }
     if (!skipContentCheck.has(rel)) {

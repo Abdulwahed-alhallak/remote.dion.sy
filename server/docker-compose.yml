@@ -93,7 +93,7 @@ services:
       - "443:443"
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - ../portal:/srv/portal:ro
+      - ../WebApp:/srv/portal:ro
       - ./caddy_data:/data
       - ./caddy_config:/config
     networks:

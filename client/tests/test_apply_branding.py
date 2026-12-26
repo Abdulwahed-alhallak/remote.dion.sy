@@ -29,6 +29,8 @@ def build_minimal_rustdesk_fixture(base: Path) -> None:
     (base / "flutter" / "lib").mkdir(parents=True)
     (base / "flutter" / "windows" / "runner").mkdir(parents=True)
     (base / "flutter" / "android" / "app" / "src" / "main").mkdir(parents=True)
+    kt_dir = base / "flutter" / "android" / "app" / "src" / "main" / "kotlin" / "com" / "carriez" / "flutter_hbb"
+    kt_dir.mkdir(parents=True)
 
     (base / "libs" / "hbb_common" / "src" / "config.rs").write_text(
         """lazy_static::lazy_static! {
@@ -145,6 +147,26 @@ VALUE "ProductName", "RustDesk" "\\0"
         encoding="utf-8",
     )
 
+    (kt_dir / "MainService.kt").write_text(
+        """const val DEFAULT_NOTIFY_TITLE = "RustDesk"
+fun initNotification() {
+    val channelId = "RustDesk"
+    val channelName = "RustDesk Service"
+    val channel = NotificationChannel(channelId, channelName, 0).apply {
+        description = "RustDesk Service Channel"
+    }
+    channel.lightColor = Color.BLUE
+}
+""",
+        encoding="utf-8",
+    )
+
+    (kt_dir / "BootReceiver.kt").write_text(
+        """Toast.makeText(context, "RustDesk is Open", Toast.LENGTH_LONG).show()
+""",
+        encoding="utf-8",
+    )
+
     (base / "src" / "lang" / "ar.rs").write_text(
         """pub static ref T: HashMap<&'static str, &'static str> = [
     ("connect_status", "جاري الاتصال بشبكة RustDesk..."),
@@ -216,6 +238,21 @@ def test_apply_branding_is_complete_and_idempotent(tmp_path: Path):
     # Verify Windows install dir patched to DionOne\DionRemote
     win_rs = (tmp_path / "src/platform/windows.rs").read_text(encoding="utf-8")
     assert 'format!("{}\\\\DionOne\\\\DionRemote", pf)' in win_rs
+
+    # Verify Android notification title/channel and boot toast are branded cleanly
+    ms_kt = (
+        tmp_path / "flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainService.kt"
+    ).read_text(encoding="utf-8")
+    assert 'const val DEFAULT_NOTIFY_TITLE = "Dion Remote"' in ms_kt
+    assert 'val channelId = "dion_remote_service"' in ms_kt
+    assert 'val channelName = "Dion Remote Service"' in ms_kt
+    assert 'notificationManager.deleteNotificationChannel("RustDesk")' in ms_kt
+    assert 'description = "Dion Remote Service Channel"' in ms_kt
+    assert "channel.lightColor = Color.BLACK" in ms_kt
+    br_kt = (
+        tmp_path / "flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/BootReceiver.kt"
+    ).read_text(encoding="utf-8")
+    assert '"Dion Remote is Open"' in br_kt
 
     # Verify Dion icons and AGPL notice copied
     assert (tmp_path / "res/icon.ico").exists()
